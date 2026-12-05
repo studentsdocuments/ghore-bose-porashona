@@ -60,9 +60,14 @@ th{background:#f3f6fc}
 .sheet .bx{display:inline-block;border:1px solid #000;padding:0 4px;font-weight:700;margin-left:3px}
 .sheet .bx i{font-style:normal;display:inline-block;border:1px solid #000;padding:0 3px;margin:0 1px}
 .sheet .ins{border-top:1px solid #000;border-bottom:1px solid #000;padding:1px 3px;font-size:.82em;text-align:justify;line-height:1.25;margin-bottom:3px}
-.wsheet{background:#fff;color:#000;border:1px solid #888;padding:18px 22px;margin-top:14px;font-size:13.5px;line-height:1.5}
-.wsheet h3,.wpage h3{font-size:15px;border-bottom:1px solid #444;padding-bottom:2px;margin:12px 0 5px}
-.witem{margin-bottom:9px;break-inside:avoid}
+.wsheet{background:#fff;color:#000;border:1px solid #888;padding:18px 22px;margin-top:14px;font-size:13px;line-height:1.45}
+.wsheet h3,.wpage h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:1.12em;border-bottom:1px solid #444;padding-bottom:2px;margin:.65em 0 .25em}
+.wsheet .wsec p,.wpage .wsec p{font-size:.88em;margin:0 0 .3em;color:#444}
+.witem{margin-bottom:.48em;break-inside:avoid}
+.whead h2{margin:0;font-size:1.38em;line-height:1.2}
+.whead .wsub{font-weight:700;font-size:1.12em;line-height:1.22}
+.whead .wmeta{font-size:.9em;line-height:1.25}
+.whead .wbar{text-align:center;border-bottom:1.8px solid #000;padding-bottom:.3em;margin-bottom:.45em}
 .qrbox{display:inline-flex;align-items:center;gap:6px;border:1px solid #555;padding:2px 5px;background:#fff;border-radius:2px;flex-shrink:0}
 .qrbox img{display:block;width:42px;height:42px;flex-shrink:0;image-rendering:pixelated}
 .qrbox small{font-size:8px;line-height:1.22;text-align:left;color:#000;white-space:nowrap;display:block}
@@ -80,13 +85,14 @@ th{background:#f3f6fc}
 #swo{margin:0 auto;overflow:hidden}
 #sw{transform-origin:top left;width:198mm}
 @media print{
-  @page{size:A4;margin:6mm}
-  body{background:#fff}
+  @page{size:A4 portrait;margin:6mm}
+  html,body{background:#fff;margin:0;padding:0;height:auto!important}
   .no-p{display:none!important}
-  .w{padding:0;max-width:none}
-  #swo{width:auto!important;height:auto!important;overflow:visible!important}
-  #sw{transform:none!important}
-  .sheet,.wsheet{border:0;margin:0;padding:0}
+  .w{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
+  #swo{width:100%!important;height:auto!important;overflow:visible!important;margin:0!important}
+  #sw{transform:none!important;width:100%!important}
+  .sheet{width:100%!important;height:277mm!important;max-height:277mm!important;border:0!important;margin:0!important;padding:0!important;overflow:hidden!important;page-break-after:avoid;break-after:avoid}
+  .wsheet{border:0!important;margin:0!important;padding:0!important;font-size:10.5px!important;line-height:1.32!important}
   .pb{page-break-before:always;break-before:page}
 }
 </style>
@@ -373,25 +379,25 @@ function writtenHtml(num,setName){
     <div class="whead">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:2px">
         <span data-qr="1"></span>
-        <span style="font-weight:700;font-size:13px">${num}/${YEAR}</span>
+        <span style="font-weight:700;font-size:1em">${num}/${YEAR}</span>
       </div>
-      <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px">
-        <h2 style="margin:0;font-size:18px">${EXAM_TITLE}</h2>
-        <div style="font-weight:700;font-size:15px">${esc(S.full)} — লিখিত (CQ) অংশ</div>
-        <div style="font-size:12.5px">[সময়— ${esc(S.wdur)} · পূর্ণমান— ${bn(wm)} · সেট: ${setName}]</div>
+      <div class="wbar">
+        <h2>${EXAM_TITLE}</h2>
+        <div class="wsub">${esc(S.full)} — লিখিত (CQ) অংশ</div>
+        <div class="wmeta">[সময়— ${esc(S.wdur)} · পূর্ণমান— ${bn(wm)} · সেট: ${setName}]</div>
       </div>
     </div>
-    ${ex.ws.map(sec=>`<div class="wsec"><h3>${esc(sec.title)} <span style="float:right;font-size:12.5px;font-weight:600">${esc(sec.marksLabel)}</span></h3>
-      ${sec.instruction?`<p style="font-size:12px;margin:0 0 6px;color:#444">${esc(sec.instruction)}</p>`:""}</div>
+    ${ex.ws.map(sec=>`<div class="wsec"><h3><span>${esc(sec.title)}</span><span style="font-size:.86em;font-weight:600;white-space:nowrap">${esc(sec.marksLabel)}</span></h3>
+      ${sec.instruction?`<p>${esc(sec.instruction)}</p>`:""}</div>
       ${sec.items.map(it=>`<div class="witem">
         <div style="display:flex;justify-content:space-between;gap:10px">
-          <div style="white-space:pre-line"><b>${esc(it.label)}</b> ${it.chapter?`<span style="font-size:12px;color:#555">[${esc(it.chapter)}]</span> `:""}${esc(it.prompt)}</div>
+          <div style="white-space:pre-line;flex:1"><b>${esc(it.label)}</b> ${it.chapter?`<span style="font-size:.86em;color:#555">[${esc(it.chapter)}]</span> `:""}${esc(it.prompt)}</div>
           ${it.subParts&&it.subParts.length?"":`<b style="white-space:nowrap">${nf(it.marks)}</b>`}
         </div>
-        ${it.alternativePrompt?`<div style="padding-left:18px;white-space:pre-line"><i>${S.opt==="en"?"Or,":"অথবা,"}</i> ${esc(it.alternativePrompt)}</div>`:""}
-        ${it.subParts&&it.subParts.length?`<div style="padding-left:20px;margin-top:2px">${it.subParts.map(sp=>`<div style="display:flex;justify-content:space-between;gap:10px"><span style="white-space:pre-line"><b>${esc(sp.label)}</b> ${esc(sp.text)}</span><b style="white-space:nowrap">${nf(sp.marks)}</b></div>`).join("")}</div>`:""}
+        ${it.alternativePrompt?`<div style="padding-left:1.3em;white-space:pre-line"><i>${S.opt==="en"?"Or,":"অথবা,"}</i> ${esc(it.alternativePrompt)}</div>`:""}
+        ${it.subParts&&it.subParts.length?`<div style="padding-left:1.4em;margin-top:.12em">${it.subParts.map(sp=>`<div style="display:flex;justify-content:space-between;gap:10px"><span style="white-space:pre-line;flex:1"><b>${esc(sp.label)}</b> ${esc(sp.text)}</span><b style="white-space:nowrap">${nf(sp.marks)}</b></div>`).join("")}</div>`:""}
       </div>`).join("")}`).join("")}
-    <div class="wfoot" style="text-align:center;font-size:11.5px;border-top:1px solid #999;margin-top:14px;padding-top:4px">কোড: ${esc(ex.code)} • সেট: ${setName} • বিষয় কোড: ${bn(S.sc)} • OMR ও CQ সমাধান ফ্রি</div>
+    <div class="wfoot" style="text-align:center;font-size:.82em;border-top:1px solid #999;margin-top:1em;padding-top:3px">কোড: ${esc(ex.code)} • সেট: ${setName} • বিষয় কোড: ${bn(S.sc)} • OMR ও CQ সমাধান ফ্রি</div>
   </div>`;
 }
 
@@ -505,102 +511,127 @@ const lib=src=>_libs[src]||(_libs[src]=new Promise((ok,no)=>{
 
 async function dlPDF(btn){
   const old=btn.textContent;btn.disabled=true;btn.textContent="PDF বানানো হচ্ছে…";
+  const oldY=window.scrollY||0;
   const tmpNodes=[];
+  let totalPages=1;
   try{
     await lib(H2C);await lib(JSPDF);if(document.fonts)await document.fonts.ready;
     await fillQRs();fit();
-    const box=document.createElement("div");
-    box.style.cssText="position:fixed;left:-10000px;top:0;width:198mm;background:#fff";
-    const c=$$("sheet").cloneNode(true);c.removeAttribute("id");c.style.border="0";box.appendChild(c);
-    document.body.appendChild(box);tmpNodes.push(box);
-    await waitImgs(box);
-    btn.textContent="PDF বানানো হচ্ছে… (MCQ)";
-    const cv=await html2canvas(c,{scale:2.5,backgroundColor:"#ffffff",useCORS:true});
+    window.scrollTo(0,0);
+
+    const PG_W=748,PG_H=1077,PAD_X=14,PAD_T=12,PAD_B=30,BODY_W=PG_W-PAD_X*2,USABLE_H=PG_H-PAD_T-PAD_B;
+    const captureOne=async(node,scale)=>{
+      const host=document.createElement("div");
+      host.style.cssText=`position:fixed;left:-10000px;top:0;width:${PG_W}px;height:${PG_H}px;overflow:hidden;background:#ffffff;margin:0;padding:0`;
+      host.appendChild(node);
+      document.body.appendChild(host);tmpNodes.push(host);
+      await waitImgs(host);
+      const cv=await html2canvas(node,{scale,backgroundColor:"#ffffff",useCORS:true,scrollX:0,scrollY:0,width:PG_W,height:PG_H});
+      host.remove();
+      return cv.toDataURL("image/jpeg",.92);
+    };
+
+    btn.textContent="PDF বানানো হচ্ছে… (MCQ পাতা ১)";
+    const mcqNode=$$("sheet").cloneNode(true);
+    mcqNode.removeAttribute("id");
+    mcqNode.style.border="0";mcqNode.style.margin="0";
+    mcqNode.style.width=PG_W+"px";mcqNode.style.height=PG_H+"px";
     const pdf=new window.jspdf.jsPDF("p","mm","a4");
-    pdf.addImage(cv.toDataURL("image/jpeg",.93),"JPEG",6,6,198,285);
-    box.remove();
+    pdf.addImage(await captureOne(mcqNode,2.4),"JPEG",6,6,198,285);
 
     const wEl=$$("wsheet");
     if(wEl){
-      const stage=document.createElement("div");
-      stage.style.cssText="position:fixed;left:-10000px;top:0;width:198mm;background:#fff;color:#000";
-      document.body.appendChild(stage);tmpNodes.push(stage);
-      const pxW=stage.getBoundingClientRect().width||748;
-      const pxH=Math.floor(pxW*(285/198));
-      const padPx=Math.round(pxW*(7/198)),footH=26,usableH=pxH-padPx-footH;
       const rawKids=[...wEl.children].filter(el=>!el.classList.contains("wfoot"));
-      const footText=`কোড: ${ex.code} • সেট: ${mt().setName} • বিষয় কোড: ${bn(S.sc)} • OMR ও CQ সমাধান ফ্রি`;
+      if(rawKids.length){
+        const footText=`কোড: ${ex.code} • সেট: ${mt().setName} • বিষয় কোড: ${bn(S.sc)} • OMR ও CQ সমাধান ফ্রি`;
+        const measureAt=(fs,lh)=>{
+          const m=document.createElement("div");
+          m.className="wpage";
+          m.style.cssText=`position:fixed;left:-10000px;top:0;width:${BODY_W}px;display:block;background:#fff;color:#000;font-size:${fs}px;line-height:${lh};padding:0;margin:0;box-sizing:border-box`;
+          const hs=[];
+          rawKids.forEach(k=>{
+            const cl=k.cloneNode(true);
+            m.appendChild(cl);
+            hs.push(cl);
+          });
+          document.body.appendChild(m);
+          const total=Math.ceil(m.scrollHeight);
+          const itemH=hs.map(node=>{
+            const cs=getComputedStyle(node);
+            return Math.ceil(node.getBoundingClientRect().height+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0));
+          });
+          m.remove();
+          return{total,itemH};
+        };
 
-      // Try compacting gently to 1 single crisp A4 page if close, else paginate at 11.8px
-      let wFont=11.8,wLh=1.38;
-      const probe=document.createElement("div");
-      probe.className="wpage";
-      probe.style.cssText="width:198mm;padding:4mm 4mm 3mm;box-sizing:border-box;background:#fff;color:#000";
-      rawKids.forEach(k=>probe.appendChild(k.cloneNode(true)));
-      stage.appendChild(probe);
-      for(const [fs,lh] of [[12,1.4],[11.2,1.35],[10.4,1.3],[9.6,1.26]]){
-        probe.style.fontSize=fs+"px";probe.style.lineHeight=String(lh);
-        if(probe.getBoundingClientRect().height<=usableH){wFont=fs;wLh=lh;break;}
-      }
-      probe.remove();
-
-      const makePage=()=>{
-        const pg=document.createElement("div");
-        pg.className="wpage";
-        pg.style.cssText=`width:198mm;min-height:285mm;background:#fff;color:#000;padding:4mm 4mm 3mm;box-sizing:border-box;display:flex;flex-direction:column;font-size:${wFont}px;line-height:${wLh}`;
-        const bd=document.createElement("div");
-        bd.className="wbody";
-        bd.style.cssText="display:block;flex:0 0 auto;width:100%";
-        pg.appendChild(bd);stage.appendChild(pg);
-        return{pg,bd};
-      };
-      const pages=[makePage()];
-      let cur=pages[0];
-      for(let i=0;i<rawKids.length;i++){
-        const el=rawKids[i].cloneNode(true);
-        const isSec=el.classList.contains("wsec");
-        const nextEl=isSec&&i+1<rawKids.length?rawKids[i+1].cloneNode(true):null;
-        cur.bd.appendChild(el);
-        if(nextEl)cur.bd.appendChild(nextEl);
-        const hNow=cur.bd.getBoundingClientRect().height;
-        if(nextEl)nextEl.remove();
-        if(hNow>usableH&&cur.bd.children.length>1){
-          el.remove();
-          cur=makePage();pages.push(cur);
-          cur.bd.appendChild(el);
-        }
-      }
-      await waitImgs(stage);
-      for(let p=0;p<pages.length;p++){
-        btn.textContent=`PDF বানানো হচ্ছে… (CQ পাতা ${bn(p+1)}/${bn(pages.length)})`;
-        const ft=document.createElement("div");
-        ft.style.cssText="text-align:center;font-size:10px;border-top:1px solid #999;margin-top:auto;padding-top:3px;color:#222;flex:0 0 auto";
-        ft.textContent=pages.length>1?`${footText} • লিখিত পাতা ${bn(p+1)}/${bn(pages.length)}`:footText;
-        pages[p].pg.appendChild(ft);
-        const wcv=await html2canvas(pages[p].pg,{scale:2.2,backgroundColor:"#ffffff",useCORS:true});
-        const imgW=wcv.width,imgH=wcv.height;
-        const slicePx=Math.round(imgW*(285/198));
-        if(imgH<=slicePx+12){
-          pdf.addPage();
-          const drawH=Math.min(285,198*(imgH/imgW));
-          pdf.addImage(wcv.toDataURL("image/jpeg",.92),"JPEG",6,6,198,drawH);
-        }else{
-          let sy=0;
-          while(sy<imgH){
-            const sh=Math.min(slicePx,imgH-sy);
-            const scv=document.createElement("canvas");scv.width=imgW;scv.height=sh;
-            scv.getContext("2d").drawImage(wcv,0,sy,imgW,sh,0,0,imgW,sh);
-            pdf.addPage();
-            pdf.addImage(scv.toDataURL("image/jpeg",.92),"JPEG",6,6,198,198*(sh/imgW));
-            sy+=sh;
+        // 1) Prefer 1 clean crisp A4 page if whole CQ fits comfortably (12.5px down to 8.6px)
+        let wFont=11.0,wLh=1.34,groups=null;
+        for(const [fs,lh] of [[12.5,1.42],[11.8,1.38],[11.2,1.34],[10.5,1.31],[9.8,1.28],[9.2,1.25],[8.6,1.22]]){
+          const ms=measureAt(fs,lh);
+          if(ms.total<=USABLE_H){
+            wFont=fs;wLh=lh;
+            groups=[rawKids.map((_,i)=>i)];
+            break;
           }
+        }
+        // 2) Otherwise pack cleanly across minimal A4 pages (typically 2) at comfortable reading size
+        if(!groups){
+          const ms=measureAt(wFont,wLh);
+          groups=[];
+          let cur=[],acc=0;
+          for(let i=0;i<rawKids.length;i++){
+            const h=ms.itemH[i]||20;
+            const isSec=rawKids[i].classList.contains("wsec");
+            const need=isSec&&i+1<rawKids.length?(h+(ms.itemH[i+1]||0)):h;
+            if(cur.length>0&&acc+need>USABLE_H){
+              groups.push(cur);cur=[];acc=0;
+            }
+            cur.push(i);acc+=h;
+          }
+          if(cur.length)groups.push(cur);
+        }
+
+        for(let p=0;p<groups.length;p++){
+          const pgNum=p+1;
+          btn.textContent=`PDF বানানো হচ্ছে… (CQ পাতা ${bn(pgNum)}/${bn(groups.length)})`;
+          const pg=document.createElement("div");
+          pg.className="wpage";
+          pg.style.cssText=`position:relative;width:${PG_W}px;height:${PG_H}px;background:#fff;color:#000;padding:${PAD_T}px ${PAD_X}px ${PAD_B}px;box-sizing:border-box;overflow:hidden;font-size:${wFont}px;line-height:${wLh}`;
+          const bd=document.createElement("div");
+          bd.style.cssText="display:block;width:100%";
+          groups[p].forEach(idx=>bd.appendChild(rawKids[idx].cloneNode(true)));
+          pg.appendChild(bd);
+          const ft=document.createElement("div");
+          ft.style.cssText=`position:absolute;left:${PAD_X}px;right:${PAD_X}px;bottom:8px;text-align:center;font-size:9.5px;line-height:1.2;border-top:1px solid #999;padding-top:3px;color:#222;background:#fff`;
+          ft.textContent=groups.length>1?`${footText} • লিখিত পাতা ${bn(pgNum)}/${bn(groups.length)}`:footText;
+          pg.appendChild(ft);
+
+          // Safety auto-shrink on isolated page so zero text ever clips past footer
+          const chk=document.createElement("div");
+          chk.style.cssText=`position:fixed;left:-10000px;top:0;width:${PG_W}px;height:${PG_H}px;overflow:hidden;background:#fff`;
+          chk.appendChild(pg);document.body.appendChild(chk);tmpNodes.push(chk);
+          let fTry=wFont;
+          while(bd.scrollHeight>USABLE_H&&fTry>6.5){fTry=Math.round((fTry-.35)*100)/100;pg.style.fontSize=fTry+"px";}
+          await waitImgs(chk);
+          const wcv=await html2canvas(pg,{scale:2.2,backgroundColor:"#ffffff",useCORS:true,scrollX:0,scrollY:0,width:PG_W,height:PG_H});
+          chk.remove();
+          pdf.addPage();
+          pdf.addImage(wcv.toDataURL("image/jpeg",.92),"JPEG",6,6,198,285);
+          totalPages++;
         }
       }
     }
     pdf.save(sk+"-"+ex.code+".pdf");
-  }catch(e){alert("PDF হয়নি: "+e.message+"\nপ্রিন্ট বাটনে 'Save as PDF' বেছে নিলেও PDF পাবে।");}
-  tmpNodes.forEach(n=>{try{n.remove();}catch(e){}});
-  btn.disabled=false;btn.textContent=old;
+    btn.textContent=`✔ ডাউনলোড (${bn(totalPages)} পাতা)`;
+    setTimeout(()=>{btn.textContent=old;},2600);
+  }catch(e){
+    btn.textContent=old;
+    alert("PDF হয়নি: "+e.message+"\nপ্রিন্ট বাটনে 'Save as PDF' বেছে নিলেও PDF পাবে।");
+  }finally{
+    tmpNodes.forEach(n=>{try{n.remove();}catch(e){}});
+    window.scrollTo(0,oldY);
+    btn.disabled=false;
+  }
 }
 
 function dlDoc(){
