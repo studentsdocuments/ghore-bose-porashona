@@ -84,7 +84,7 @@ th{background:#f3f6fc}
 /* ===== সেটিংস (HSC ICT-র মতোই একই Apps Script ও বিকাশ নম্বর) ===== */
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbwmlMMbFpyvxdC5dsvwENxrM5hkLR5lL3xg_s6MpXaLPQ4rWkC7P_Rf9o00f3Zzk04/exec";
 const PAY={bKash:"01757803397"},FEE=""; // FEE: যেমন "৫০ টাকা" লিখলে দেখাবে; ফাঁকা থাকলে দেখাবে না
-const YEAR=2026,EXAM_TITLE="জুনিয়র বৃত্তি পরীক্ষার পূর্ব প্রস্তুতি ২০২৬";
+const YEAR=2026,PFX="i8",EXAM_TITLE="জুনিয়র বৃত্তি পরীক্ষার পূর্ব প্রস্তুতি ২০২৬";
 const SETS=["পদ্মা","মেঘনা","সুরমা","কর্ণফুলী","তিস্তা","পশুর","মধুমতী","কপোতাক্ষ","বুড়িগঙ্গা","শীতলক্ষ্যা","বিজয়","কেওক্রাডং","তাজিংডং","সাজেক","চিম্বুক"];
 const SUBJ={
   bn8:{t:"বাংলা",full:"বাংলা (সাহিত্য-কণিকা, আনন্দপাঠ, ব্যাকরণ ও নির্মিতি)",back:"bangla",sc:"101",opt:"bn",defN:20,marks:100,wdur:"২ ঘণ্টা ৪০ মিনিট",ids:["bn8_1","bn8_2","bn8_3","bn8_4","bn8_5"],names:["মডেল সেট ০১","মডেল সেট ০২","মডেল সেট ০৩","মডেল সেট ০৪","মডেল সেট ০৫"]},
@@ -108,7 +108,7 @@ const nf=n=>S.opt==="en"?String(n):bn(n);
 const normCode=s=>String(s||"").trim().toLowerCase().replace(/[০-৯]/g,c=>String("০১২৩৪৫৬৭৮৯".indexOf(c)));
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const qs=new URLSearchParams(location.search),app=document.getElementById("app");
-const foreign=(subj,code)=>{const pf=String(code||"").includes("-")?String(code).split("-")[0]:"";return !!((subj&&!SUBJ[subj])||(pf&&!SUBJ[pf]));};
+const foreign=(subj,code)=>{const pf=String(code||"").includes("-")?String(code).split("-")[0]:"";return !!((subj&&!SUBJ[subj])||(pf&&pf!==PFX&&!SUBJ[pf]));};
 
 const rawS=qs.get("s")||"bn8";
 let sk=SUBJ[rawS]?rawS:(ALIAS[rawS]||"bn8"),S=SUBJ[sk],N=S.defN,incWritten=true,ex=null,ans=[],t0=0,viewMode="paper";
@@ -200,7 +200,8 @@ async function start(code,sel,withW){
         const qsArr=D.Q.map(r=>({c:pm.idx,t:r[0],o:r[2],a:r[3],p:r[1]>=0?D.P[r[1]]:"",e:r[4]||""}));
         ex={code:cc,qs:qsArr,ws:D.W||[],local:true};
       }else{
-        const d=await api({action:"realset",code:cc});
+        let d=await api({action:"realset",code:/^\d{6}$/.test(cc)?PFX+"-"+cc:cc});
+        if(!d.ok&&/^\d{6}$/.test(cc))d=await api({action:"realset",code:cc});
         if(!d.ok)throw new Error(d.error);
         const pre=d.subject||d.code.split("-")[0];
         if(foreign(d.subject,d.code))throw new Error("এই কোডটি ৮ম শ্রেণির নয়।");
@@ -211,7 +212,7 @@ async function start(code,sel,withW){
       await Promise.all(sel.map(c=>load(S.ids[c])));
       const wSrc=withW?(QDATA[S.ids[sel[0]]].W||[]):[];
       for(let t=0;t<4&&!ex;t++){
-        const c=String(Math.floor(100000+Math.random()*900000));
+        const c=PFX+"-"+String(Math.floor(100000+Math.random()*900000));
         const q=build(Math.floor(Math.random()*4e9),sel,N);
         const r=await api(null,{action:"saveset",code:c,subject:sk,qs:JSON.stringify(q)});
         if(r.ok)ex={code:c,qs:q,ws:wSrc};
@@ -246,7 +247,7 @@ function home(m){
   </label>
   <div class="act"><button id="go">নতুন রিয়েল এক্সাম তৈরি করো</button></div>
   <hr><p style="text-align:center;margin-bottom:8px">আগে তৈরি করা পরীক্ষার কোড অথবা নির্ধারিত কোড আছে?</p>
-  <div style="display:flex;gap:8px;max-width:440px;margin:auto"><input id="cd" placeholder="যেমন 530594 বা 801001"><button id="rs" class="g btn">চালু করো</button></div>
+  <div style="display:flex;gap:8px;max-width:440px;margin:auto"><input id="cd" placeholder="যেমন i8-530594 বা 801001"><button id="rs" class="g btn">চালু করো</button></div>
   <p style="text-align:center;font-size:12.5px;color:#556;margin-top:8px">নির্ধারিত কোড: বাংলা 801001–05 · ইংরেজি 807001–05 · গণিত 809001–05 · বিজ্ঞান 827001–05 · বাওবি 850001–05</p>
   <p style="text-align:center;margin-top:14px"><a href="../?s=${S.back}">← ফিরে যান</a> • <a href="?s=${sk}&omr=1">✅ OMR (ফ্রি)</a> • <a href="#" id="lo">এই ফোন থেকে লগআউট</a></p></div>`;
   app.querySelectorAll("[data-sk]").forEach(b=>b.onclick=()=>{sk=b.dataset.sk;S=SUBJ[sk];N=S.defN;history.replaceState(null,"","?s="+sk);home();});
@@ -286,7 +287,7 @@ function writtenHtml(num,setName){
         ${it.alternativePrompt?`<div style="padding-left:18px;white-space:pre-line"><i>${S.opt==="en"?"Or,":"অথবা,"}</i> ${esc(it.alternativePrompt)}</div>`:""}
         ${it.subParts&&it.subParts.length?`<div style="padding-left:20px;margin-top:2px">${it.subParts.map(sp=>`<div style="display:flex;justify-content:space-between;gap:10px"><span style="white-space:pre-line"><b>${esc(sp.label)}</b> ${esc(sp.text)}</span><b style="white-space:nowrap">${nf(sp.marks)}</b></div>`).join("")}</div>`:""}
       </div>`).join("")}`).join("")}
-    <div style="text-align:center;font-size:11.5px;border-top:1px solid #999;margin-top:14px;padding-top:4px">কোড: ${num} • সেট: ${setName} • বিষয় কোড: ${bn(S.sc)}</div>
+    <div style="text-align:center;font-size:11.5px;border-top:1px solid #999;margin-top:14px;padding-top:4px">কোড: ${esc(ex.code)} • সেট: ${setName} • বিষয় কোড: ${bn(S.sc)}</div>
   </div>`;
 }
 
@@ -298,7 +299,7 @@ function paper(){
       <div class="act"><button class="g btn" id="bp">← প্রশ্নপত্র</button><button id="pk">🖨️ প্রিন্ট</button><button id="om" class="ok btn">✅ OMR ভরাট করো</button></div></div>
       <div class="card">
         <h2 style="margin:0 0 4px">${EXAM_TITLE} — ${esc(S.t)} (উত্তরমালা)</h2>
-        <p style="margin:0 0 12px;font-size:13.5px;color:#444">কোড: <b>${num}</b> • সেট: <b>${setName}</b></p>
+        <p style="margin:0 0 12px;font-size:13.5px;color:#444">কোড: <b>${esc(ex.code)}</b> • সেট: <b>${setName}</b></p>
         <table><tr><th style="width:48px">নং</th><th>সঠিক উত্তর</th></tr>
         ${ex.qs.map((q,i)=>`<tr><td>${nf(i+1)}</td><td><b>${L[q.a]})</b> ${esc(q.o[q.a])}${q.e?`<br><small style="color:#444">${esc(q.e)}</small>`:""}</td></tr>`).join("")}
         </table>
@@ -356,7 +357,7 @@ function paper(){
         <div class="ins"><b>[বিশেষ দ্রষ্টব্য:</b> সরবরাহকৃত বহুনির্বাচনি অভীক্ষার উত্তরপত্রে প্রশ্নের ক্রমিক নম্বরের বিপরীতে প্রদত্ত বর্ণসংবলিত বৃত্তসমূহ (${L.join(", ")}) হতে সঠিক/সর্বোৎকৃষ্ট উত্তরের বৃত্তটি বল পয়েন্ট কলম দ্বারা সম্পূর্ণ ভরাট কর। প্রতিটি প্রশ্নের মান ১।<b>]</b><div style="text-align:center;font-weight:700">প্রশ্নপত্রে কোনো প্রকার দাগ/চিহ্ন দেয়া যাবে না।</div></div>
       </div>
       <div class="cols" id="cols"><div class="col" id="c1">${ex._l}</div><div class="col" id="c2">${ex._r}</div></div>
-      <div class="ft" id="ft">কোড: ${num} • সেট: ${setName} • OMR ফ্রি: ওয়েবসাইটে এই কোড দিয়ে উত্তর মেলাও</div>
+      <div class="ft" id="ft">কোড: ${esc(ex.code)} • সেট: ${setName} • OMR ফ্রি: ওয়েবসাইটে এই কোড দিয়ে উত্তর মেলাও</div>
     </div></div></div>
     ${writtenHtml(num,setName)}`;
 
@@ -419,15 +420,15 @@ function dlDoc(){
     <table><tr><td style="width:50%"><b>সময়— ${bn(mcqMin)} মিনিট</b><br><b>পূর্ণমান— ${bn(ex.qs.length)}</b></td><td style="width:50%;text-align:right"><b>বিষয় কোড:</b> <b>${bn(S.sc)}</b><br><b>সেট:</b> <b>${setName}</b></td></tr></table>
     <div style="border-top:1px solid #000;border-bottom:1px solid #000;font-size:${(pt*.82).toFixed(1)}pt;text-align:justify"><b>[বিশেষ দ্রষ্টব্য:</b> সরবরাহকৃত বহুনির্বাচনি অভীক্ষার উত্তরপত্রে প্রশ্নের ক্রমিক নম্বরের বিপরীতে প্রদত্ত বর্ণসংবলিত বৃত্তসমূহ (${L.join(", ")}) হতে সঠিক/সর্বোৎকৃষ্ট উত্তরের বৃত্তটি বল পয়েন্ট কলম দ্বারা সম্পূর্ণ ভরাট কর। প্রতিটি প্রশ্নের মান ১।<b>]</b><br><b>প্রশ্নপত্রে কোনো প্রকার দাগ/চিহ্ন দেয়া যাবে না।</b></div>
     <table><tr><td style="border-right:1px solid #999;padding-right:4pt">${ex._l}</td><td style="padding-left:4pt">${ex._r}</td></tr></table>
-    <div style="text-align:center;font-size:${(pt*.8).toFixed(1)}pt;border-top:1px solid #999">কোড: ${num} • সেট: ${setName} • OMR ফ্রি: ওয়েবসাইটে এই কোড দিয়ে উত্তর মেলাও</div>
+    <div style="text-align:center;font-size:${(pt*.8).toFixed(1)}pt;border-top:1px solid #999">কোড: ${esc(ex.code)} • সেট: ${setName} • OMR ফ্রি: ওয়েবসাইটে এই কোড দিয়ে উত্তর মেলাও</div>
     ${wDoc}</div></body></html>`;
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff",h],{type:"application/msword"}));a.download=sk+"-"+ex.code+".doc";document.body.appendChild(a);a.click();a.remove();
 }
 
 function freeStart(m){
   app.innerHTML=hd("✅ OMR (ফ্রি) — ৮ম শ্রেণি","প্রশ্নপত্রের কোড দিয়ে উত্তর মেলাও")+`<div class="card">${m?`<div class="msg">${esc(m)}</div>`:""}
-  <p>প্রশ্নপত্রে লেখা এক্সাম কোড দাও (যেমন <b>530594</b> বা নির্ধারিত কোড <b>801001</b>)। কোড না মিললে OMR খুলবে না।</p>
-  <div style="display:flex;gap:8px;max-width:420px;margin:auto"><input id="fc" placeholder="এক্সাম কোড" autocapitalize="none"><button id="fg">চালু করো</button></div>
+  <p>প্রশ্নপত্রে লেখা এক্সাম কোড দাও (যেমন <b>i8-530594</b> বা নির্ধারিত কোড <b>801001</b>)। কোড না মিললে OMR খুলবে না।</p>
+  <div style="display:flex;gap:8px;max-width:420px;margin:auto"><input id="fc" placeholder="যেমন i8-530594" autocapitalize="none"><button id="fg">চালু করো</button></div>
   <p style="text-align:center;font-size:12.5px;color:#556;margin-top:10px">নির্ধারিত কোড: বাংলা 801001–05 · ইংরেজি 807001–05 · গণিত 809001–05 · বিজ্ঞান 827001–05 · বাওবি 850001–05</p>
   <p style="text-align:center;margin-top:16px"><a href="../?s=${S.back}">← ফিরে যান</a> • <a href="?s=${sk}">🔒 রিয়েল এক্সাম (পেইড)</a></p></div>`;
   fg.onclick=async()=>{
@@ -442,12 +443,14 @@ function freeStart(m){
       }catch(e){fg.disabled=false;return freeStart("সমস্যা: "+e.message);}
     }
     try{
-      const d=await api({action:"omrinfo",code:c});
+      let codeTry=/^\d{6}$/.test(c)?PFX+"-"+c:c;
+      let d=await api({action:"omrinfo",code:codeTry});
+      if(!d.ok&&/^\d{6}$/.test(c)){codeTry=c;d=await api({action:"omrinfo",code:c});}
       if(!d.ok)throw new Error(d.error);
-      const pre=d.subject||c.split("-")[0];
-      if(foreign(d.subject,c))throw new Error("এই কোডটি ৮ম শ্রেণির নয় — ওই শ্রেণির নিজস্ব OMR পেজে দাও।");
+      const pre=d.subject||codeTry.split("-")[0];
+      if(foreign(d.subject,codeTry))throw new Error("এই কোডটি ৮ম শ্রেণির নয় — ওই শ্রেণির নিজস্ব OMR পেজে দাও।");
       if(SUBJ[pre]){sk=pre;S=SUBJ[sk];}
-      ex={code:c,n:d.n,qs:null,local:false};
+      ex={code:codeTry,n:d.n,qs:null,local:false};
       ans=Array(d.n).fill(null);t0=Date.now();omr();
     }catch(e){fg.disabled=false;freeStart("সমস্যা: "+e.message);}
   };
