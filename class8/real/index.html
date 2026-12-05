@@ -63,9 +63,9 @@ th{background:#f3f6fc}
 .wsheet{background:#fff;color:#000;border:1px solid #888;padding:18px 22px;margin-top:14px;font-size:13.5px;line-height:1.5}
 .wsheet h3,.wpage h3{font-size:15px;border-bottom:1px solid #444;padding-bottom:2px;margin:12px 0 5px}
 .witem{margin-bottom:9px;break-inside:avoid}
-.qrbox{display:inline-flex;align-items:center;gap:5px;border:1px solid #777;padding:2px 4px;background:#fff;border-radius:2px}
-.qrbox img{display:block;width:38px;height:38px;image-rendering:pixelated}
-.qrbox small{font-size:7.5px;line-height:1.15;text-align:left;color:#111}
+.qrbox{display:inline-flex;align-items:center;gap:6px;border:1px solid #555;padding:2px 5px;background:#fff;border-radius:2px;flex-shrink:0}
+.qrbox img{display:block;width:42px;height:42px;flex-shrink:0;image-rendering:pixelated}
+.qrbox small{font-size:8px;line-height:1.22;text-align:left;color:#000;white-space:nowrap;display:block}
 .scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0 12px}
 .sbox{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;background:#f8fafc;text-align:center}
 .sbox.tot{background:#e6f3ea;border-color:var(--ok)}
@@ -313,16 +313,38 @@ const mt=()=>{const num=ex.code.split("-").pop();return{num,setName:SETS[(parseI
 const $$=id=>document.getElementById(id),NQ=()=>ex.qs?ex.qs.length:ex.n;
 const H2C="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",JSPDF="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",QRLIB="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";
 const omrShareUrl=()=>location.origin+location.pathname+"?s="+encodeURIComponent(sk)+"&omr=1&code="+encodeURIComponent(ex.code);
+function qrToPng(url){
+  const qr=window.qrcode(0,"M");
+  qr.addData(url);qr.make();
+  const n=qr.getModuleCount(),pad=2,cell=4,sz=(n+pad*2)*cell;
+  const cv=document.createElement("canvas");
+  cv.width=sz;cv.height=sz;
+  const ctx=cv.getContext("2d");
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,sz,sz);
+  ctx.fillStyle="#000000";
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))ctx.fillRect((c+pad)*cell,(r+pad)*cell,cell,cell);
+  return cv.toDataURL("image/png");
+}
+async function waitImgs(root){
+  const imgs=[...root.querySelectorAll("img")];
+  await Promise.all(imgs.map(img=>{
+    if(img.complete&&img.naturalWidth>0)return img.decode?img.decode().catch(()=>{}):Promise.resolve();
+    return new Promise(res=>{img.onload=res;img.onerror=res;setTimeout(res,1500);});
+  }));
+}
 async function fillQRs(){
   const slots=[...document.querySelectorAll("[data-qr]")];
   if(!slots.length||!ex)return;
   try{
     await lib(QRLIB);
-    const url=omrShareUrl();
-    const qr=window.qrcode(0,"M");
-    qr.addData(url);qr.make();
-    const src=qr.createDataURL(3,2);
-    slots.forEach(el=>{el.innerHTML=`<span class="qrbox"><img src="${src}" alt="QR"><small><b>OMR ও CQ সমাধান</b><br>স্ক্যান করুন<br>${esc(ex.code)}</small></span>`;});
+    if(typeof window.qrcode!=="function")return;
+    const src=qrToPng(omrShareUrl());
+    slots.forEach(el=>{
+      if(el.dataset.qrd===ex.code&&el.querySelector("img"))return;
+      el.dataset.qrd=ex.code;
+      el.innerHTML=`<span class="qrbox"><img src="${src}" width="42" height="42" alt="QR"><small><b>OMR ও CQ সমাধান</b><br>স্ক্যান করুন<br>${esc(ex.code)}</small></span>`;
+    });
+    await waitImgs(app);
     fit();zoom();
   }catch(e){}
 }
@@ -394,14 +416,22 @@ function paper(){
     return;
   }
 
+  const cleanStem=p=>String(p||"").replace(/^(?:নিচের\s*(?:অনুচ্ছেদ|উদ্দীপক|ছক|তথ্য|অংশ)টি[^\n]*?উত্তর\s*দাও\s*[:：।]?\s*\n+|Read\s+the\s+passage[^\n]*?questions?[^\n]*?[:.]?\s*\n+)/i,"").trim();
   const seen={},mem={};
-  ex.qs.forEach((x,i)=>{if(x.p)(mem[x.p]=mem[x.p]||[]).push(i+1);});
-  const lab=m=>m.length<2?bn(m[0])+" নং প্রশ্নের":m.slice(0,-1).map(bn).join(", ")+" ও "+bn(m[m.length-1])+" নং প্রশ্নের";
+  ex.qs.forEach((x,i)=>{const sp=cleanStem(x.p);if(sp)(mem[sp]=mem[sp]||[]).push(i+1);});
+  const labBn=m=>m.length<2?bn(m[0])+" নং প্রশ্নের":m.slice(0,-1).map(bn).join(", ")+" ও "+bn(m[m.length-1])+" নং প্রশ্নের";
+  const labEn=m=>m.length<2?"question "+m[0]:"questions "+m.slice(0,-1).join(", ")+" and "+m[m.length-1];
   const h=ex.qs.map((x,i)=>{
     let st="";
-    if(x.p){
-      if(seen[x.p]!==undefined)st=`<div class="st">উদ্দীপক: ${bn(seen[x.p]+1)} নং প্রশ্নের মতো</div>`;
-      else{seen[x.p]=i;st=`<div class="st"><i>নিচের উদ্দীপকটি পড়ো এবং ${lab(mem[x.p])} উত্তর দাও:</i>\n${esc(x.p)}</div>`;}
+    const sp=cleanStem(x.p);
+    if(sp){
+      if(seen[sp]===undefined){
+        seen[sp]=i;
+        const head=S.opt==="en"?`Read the passage and answer ${labEn(mem[sp])}:`:`নিচের উদ্দীপকটি পড়ো এবং ${labBn(mem[sp])} উত্তর দাও:`;
+        st=`<div class="st"><i>${head}</i>\n${esc(sp)}</div>`;
+      }else if(i>0&&cleanStem(ex.qs[i-1].p)!==sp){
+        st=S.opt==="en"?`<div class="st"><i>Passage: same as question ${seen[sp]+1}</i></div>`:`<div class="st"><i>উদ্দীপক: ${bn(seen[sp]+1)} নং প্রশ্নের মতো</i></div>`;
+      }
     }
     return`<div class="q">${st}<b>${nf(i+1)}${dot}</b> ${esc(x.t)}<div class="o">${x.o.map((o,k)=>`<span>${L[k]}) ${esc(o)}</span>`).join("")}</div></div>`;
   });
@@ -466,7 +496,12 @@ function zoom(){
 }
 addEventListener("resize",zoom);
 
-const lib=src=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>no(new Error("লাইব্রেরি লোড হয়নি"));document.head.appendChild(s);});
+const _libs={};
+const lib=src=>_libs[src]||(_libs[src]=new Promise((ok,no)=>{
+  const s=document.createElement("script");
+  s.src=src;s.onload=ok;s.onerror=()=>{delete _libs[src];no(new Error("লাইব্রেরি লোড হয়নি"));};
+  document.head.appendChild(s);
+}));
 
 async function dlPDF(btn){
   const old=btn.textContent;btn.disabled=true;btn.textContent="PDF বানানো হচ্ছে…";
@@ -478,6 +513,7 @@ async function dlPDF(btn){
     box.style.cssText="position:fixed;left:-10000px;top:0;width:198mm;background:#fff";
     const c=$$("sheet").cloneNode(true);c.removeAttribute("id");c.style.border="0";box.appendChild(c);
     document.body.appendChild(box);tmpNodes.push(box);
+    await waitImgs(box);
     btn.textContent="PDF বানানো হচ্ছে… (MCQ)";
     const cv=await html2canvas(c,{scale:2.5,backgroundColor:"#ffffff",useCORS:true});
     const pdf=new window.jspdf.jsPDF("p","mm","a4");
@@ -487,19 +523,34 @@ async function dlPDF(btn){
     const wEl=$$("wsheet");
     if(wEl){
       const stage=document.createElement("div");
-      stage.style.cssText="position:fixed;left:-10000px;top:0;width:198mm;background:#fff;color:#000;font-size:12.5px;line-height:1.45";
+      stage.style.cssText="position:fixed;left:-10000px;top:0;width:198mm;background:#fff;color:#000";
       document.body.appendChild(stage);tmpNodes.push(stage);
       const pxW=stage.getBoundingClientRect().width||748;
       const pxH=Math.floor(pxW*(285/198));
-      const padV=24,footH=24,usableH=pxH-padV*2-footH;
-
+      const padPx=Math.round(pxW*(7/198)),footH=26,usableH=pxH-padPx-footH;
       const rawKids=[...wEl.children].filter(el=>!el.classList.contains("wfoot"));
       const footText=`কোড: ${ex.code} • সেট: ${mt().setName} • বিষয় কোড: ${bn(S.sc)} • OMR ও CQ সমাধান ফ্রি`;
+
+      // Try compacting gently to 1 single crisp A4 page if close, else paginate at 11.8px
+      let wFont=11.8,wLh=1.38;
+      const probe=document.createElement("div");
+      probe.className="wpage";
+      probe.style.cssText="width:198mm;padding:4mm 4mm 3mm;box-sizing:border-box;background:#fff;color:#000";
+      rawKids.forEach(k=>probe.appendChild(k.cloneNode(true)));
+      stage.appendChild(probe);
+      for(const [fs,lh] of [[12,1.4],[11.2,1.35],[10.4,1.3],[9.6,1.26]]){
+        probe.style.fontSize=fs+"px";probe.style.lineHeight=String(lh);
+        if(probe.getBoundingClientRect().height<=usableH){wFont=fs;wLh=lh;break;}
+      }
+      probe.remove();
+
       const makePage=()=>{
         const pg=document.createElement("div");
         pg.className="wpage";
-        pg.style.cssText=`width:198mm;min-height:285mm;background:#fff;color:#000;padding:4mm 4mm 3mm;box-sizing:border-box;display:flex;flex-direction:column;font-size:12.5px;line-height:1.44`;
-        const bd=document.createElement("div");bd.className="wbody";bd.style.flex="1";
+        pg.style.cssText=`width:198mm;min-height:285mm;background:#fff;color:#000;padding:4mm 4mm 3mm;box-sizing:border-box;display:flex;flex-direction:column;font-size:${wFont}px;line-height:${wLh}`;
+        const bd=document.createElement("div");
+        bd.className="wbody";
+        bd.style.cssText="display:block;flex:0 0 auto;width:100%";
         pg.appendChild(bd);stage.appendChild(pg);
         return{pg,bd};
       };
@@ -511,7 +562,7 @@ async function dlPDF(btn){
         const nextEl=isSec&&i+1<rawKids.length?rawKids[i+1].cloneNode(true):null;
         cur.bd.appendChild(el);
         if(nextEl)cur.bd.appendChild(nextEl);
-        const hNow=cur.bd.scrollHeight;
+        const hNow=cur.bd.getBoundingClientRect().height;
         if(nextEl)nextEl.remove();
         if(hNow>usableH&&cur.bd.children.length>1){
           el.remove();
@@ -519,11 +570,12 @@ async function dlPDF(btn){
           cur.bd.appendChild(el);
         }
       }
+      await waitImgs(stage);
       for(let p=0;p<pages.length;p++){
         btn.textContent=`PDF বানানো হচ্ছে… (CQ পাতা ${bn(p+1)}/${bn(pages.length)})`;
         const ft=document.createElement("div");
-        ft.style.cssText="text-align:center;font-size:10.5px;border-top:1px solid #999;margin-top:auto;padding-top:3px;color:#222";
-        ft.textContent=`${footText} • লিখিত পাতা ${bn(p+1)}/${bn(pages.length)}`;
+        ft.style.cssText="text-align:center;font-size:10px;border-top:1px solid #999;margin-top:auto;padding-top:3px;color:#222;flex:0 0 auto";
+        ft.textContent=pages.length>1?`${footText} • লিখিত পাতা ${bn(p+1)}/${bn(pages.length)}`:footText;
         pages[p].pg.appendChild(ft);
         const wcv=await html2canvas(pages[p].pg,{scale:2.2,backgroundColor:"#ffffff",useCORS:true});
         const imgW=wcv.width,imgH=wcv.height;
