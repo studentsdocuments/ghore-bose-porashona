@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>৮ম শ্রেণি — জুনিয়র বৃত্তি ও MCQ প্র্যাকটিস | ঘরে বসে পড়াশোনা</title>
+<meta name="theme-color" content="#001a38">
+<link rel="icon" href="../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#001a38;--acc:#ffcc00;--ok:#16a34a;--bad:#dc2626;--bg:#f1f5f9;--card:#fff;--tx:#1e293b;--soft:#e0e7ff;--line:#e2e8f0}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--tx:#e2e8f0;--soft:#334155;--line:#475569}}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Hind Siliguri','SolaimanLipi','Noto Sans Bengali',sans-serif;background:var(--bg);color:var(--tx);padding:12px;min-height:100vh}
+.wrap{max-width:680px;margin:0 auto;background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.head{background:var(--p);color:#fff;padding:20px;text-align:center}
+.head h1{margin:0;font-size:21px;line-height:1.35}
+.head p{margin:6px 0 0;opacity:.88;font-size:14px}
+.body{padding:18px}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:12px;padding:14px;margin-bottom:10px;font:inherit;font-weight:700;font-size:16px;color:#fff;background:#4834d4;cursor:pointer;text-decoration:none;transition:opacity .15s}
+.btn:hover{opacity:.94}
+.btn.g{background:var(--ok)}
+.btn.y{background:var(--acc);color:var(--p)}
+.btn.r{background:#ff4757;color:#fff}
+.btn.gr{background:#64748b}
+.btn.dark{background:#1F3864;color:#fff}
+.btn[disabled]{background:#94a3b8;cursor:not-allowed}
+.btn small{font-weight:400;opacity:.92;font-size:13px}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stat{flex:1;background:var(--soft);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:13px}
+input{width:100%;padding:12px;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:10px;margin-bottom:14px;background:var(--card);color:var(--tx)}
+.bar{background:var(--p);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:8px}
+.tq{background:var(--acc);color:var(--p);font-weight:800;padding:4px 12px;border-radius:20px;min-width:70px;text-align:center}
+.tq.low{background:var(--bad);color:#fff}
+.prog{height:5px;background:var(--line)}
+.prog i{display:block;height:100%;background:var(--ok)}
+.qt{font-weight:700;font-size:18px;line-height:1.6;margin-bottom:14px;white-space:pre-line}
+.pbox{background:var(--soft);border-left:4px solid var(--acc);border-radius:8px;padding:12px;margin-bottom:12px;line-height:1.8;font-size:15px;white-space:pre-line}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{padding:9px 14px;border:2px solid var(--line);border-radius:20px;background:var(--bg);color:var(--tx);font:inherit;font-weight:700;cursor:pointer}
+.chip.on{background:var(--p);color:#fff;border-color:var(--p)}
+h4{margin:14px 0 8px}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--bg);color:var(--tx);border:2px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer}
+.opt.right{background:#dcfce7;border-color:var(--ok);color:#14532d;font-weight:600}
+.opt.wrong{background:#fee2e2;border-color:var(--bad);color:#7f1d1d}
+.fb{border-radius:10px;padding:12px;margin:10px 0;line-height:1.7;font-size:15px}
+.fb.ok{background:#dcfce7;color:#14532d}
+.fb.no{background:#fee2e2;color:#7f1d1d}
+.fb.to{background:#fef3c7;color:#78350f}
+.rv{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;line-height:1.7;font-size:15px}
+.note{font-size:13px;opacity:.78;text-align:center;margin-top:6px}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:14px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 9px;text-align:left}
+.tbl th{background:var(--soft)}
+.tbl td.c,.tbl th.c{text-align:center}
+.sol-box{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;line-height:1.7;white-space:pre-line;font-size:14.5px}
+.sol-ans{margin-top:6px;padding:8px 10px;background:#dcfce7;color:#14532d;border-left:4px solid var(--ok);border-radius:6px;font-size:14px;white-space:pre-line}
+@media(prefers-color-scheme:dark){.sol-ans{background:#14532d;color:#dcfce7}}
+@media print{
+  body{background:#fff;color:#000;padding:0}
+  .wrap{max-width:none;box-shadow:none;border-radius:0;background:#fff;color:#000}
+  .no-p{display:none!important}
+  .sol-box,.rv{border-color:#999;break-inside:avoid}
+  .sol-ans{background:#f1f5f9!important;color:#000!important;border-left-color:#333!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="data/counts.js"></script>
+<script>
+/* ===== Google Form সেটআপ (ঐচ্ছিক — HSC ICT-র মতোই) ===== */
+const FORM = {
+  url: "",
+  fields: { name:"", section:"", score:"", total:"", percent:"", time:"", date:"" }
+};
+const SECS = 40; // প্রতি প্রশ্নের সময় (সেকেন্ড)
+
+const MENU = {
+  bangla:{
+    key:"bangla", rk:"bn8", title:"বাংলা — MCQ ও মডেল টেস্ট", short:"বাংলা",
+    sub:"৮ম শ্রেণি · জুনিয়র বৃত্তি ২০২৬ · পূর্ণমান ১০০", color:"#dc2626", sc:"101", opt:"bn", marks:100, mcqN:20,
+    breakdown:"MCQ ২০ · সৃজনশীল ৪০ · আনন্দপাঠ ১০ · নির্মিতি ৩০",
+    items:[
+      {id:"bn8_1",t:"বাংলা মডেল টেস্ট — ০১",sub:"অতিথির স্মৃতি, মানবধর্ম, ব্যাকরণ ও নির্মিতি"},
+      {id:"bn8_2",t:"বাংলা মডেল টেস্ট — ০২",sub:"ভাব ও কাজ, বঙ্গভূমির প্রতি, ব্যাকরণ ও নির্মিতি"},
+      {id:"bn8_3",t:"বাংলা মডেল টেস্ট — ০৩",sub:"পড়ে পাওয়া, দুই বিঘা জমি, ব্যাকরণ ও নির্মিতি"},
+      {id:"bn8_4",t:"বাংলা মডেল টেস্ট — ০৪",sub:"তৈলচিত্রের ভূত, আবার আসিব ফিরে ও ব্যাকরণ"},
+      {id:"bn8_5",t:"বাংলা মডেল টেস্ট — ০৫",sub:"এবারের সংগ্রাম, নদীর স্বপ্ন ও পূর্ণাঙ্গ ব্যাকরণ"}
+    ]
+  },
+  english:{
+    key:"english", rk:"en8", title:"English (ইংরেজি) — MCQ ও মডেল টেস্ট", short:"ইংরেজি",
+    sub:"Class 8 · Junior Scholarship 2026 · Full Marks 100", color:"#2563eb", sc:"107", opt:"en", marks:100, mcqN:20,
+    breakdown:"MCQ ২০ · Reading ২৫ · Grammar ২৫ · Composition ৩০",
+    items:[
+      {id:"en8_1",t:"English Model Test — 01",sub:"Seen/Unseen Reading, Grammar & Composition"},
+      {id:"en8_2",t:"English Model Test — 02",sub:"Vocabulary, Tense, Voice & Writing"},
+      {id:"en8_3",t:"English Model Test — 03",sub:"Passage, Articles, Narration & Writing"},
+      {id:"en8_4",t:"English Model Test — 04",sub:"Transformation, Connectors & Composition"},
+      {id:"en8_5",t:"English Model Test — 05",sub:"Full Syllabus Grammar & Composition"}
+    ]
+  },
+  math:{
+    key:"math", rk:"mt8", title:"গণিত — MCQ ও মডেল টেস্ট", short:"গণিত",
+    sub:"৮ম শ্রেণি · জুনিয়র বৃত্তি ২০২৬ · পূর্ণমান ১০০", color:"#7c3aed", sc:"109", opt:"bn", marks:100, mcqN:20,
+    breakdown:"MCQ ২০ · সংক্ষিপ্ত ১০ · সৃজনশীল ৭০",
+    items:[
+      {id:"mt8_1",t:"গণিত মডেল টেস্ট — ০১",sub:"প্যাটার্ন, মুনাফা, বীজগণিত ও জ্যামিতি"},
+      {id:"mt8_2",t:"গণিত মডেল টেস্ট — ০২",sub:"পরিমাপ, উৎপাদক, বৃত্ত ও উপাত্ত"},
+      {id:"mt8_3",t:"গণিত মডেল টেস্ট — ০৩",sub:"চক্রবৃদ্ধি মুনাফা, ভগ্নাংশ, পিথাগোরাস"},
+      {id:"mt8_4",t:"গণিত মডেল টেস্ট — ০৪",sub:"সমীকরণ, সেট, চতুর্ভুজ ও পরিসংখ্যান"},
+      {id:"mt8_5",t:"গণিত মডেল টেস্ট — ০৫",sub:"পূর্ণাঙ্গ সিলেবাস ভিত্তিক মডেল সেট"}
+    ]
+  },
+  science:{
+    key:"science", rk:"sc8", title:"বিজ্ঞান — MCQ ও মডেল টেস্ট", short:"বিজ্ঞান",
+    sub:"৮ম শ্রেণি · জুনিয়র বৃত্তি ২০২৬ · পূর্ণমান ৫০", color:"#0ea5e9", sc:"127", opt:"bn", marks:50, mcqN:15,
+    breakdown:"MCQ ১৫ · সংক্ষিপ্ত ৫ · সৃজনশীল ৩০",
+    items:[
+      {id:"sc8_1",t:"বিজ্ঞান মডেল টেস্ট — ০১",sub:"প্রাণিজগৎ, কোষ বিভাজন, ব্যাপন ও প্রজনন"},
+      {id:"sc8_2",t:"বিজ্ঞান মডেল টেস্ট — ০২",sub:"পরমাণুর গঠন, পৃথিবী ও মহাকর্ষ, আলো"},
+      {id:"sc8_3",t:"বিজ্ঞান মডেল টেস্ট — ০৩",sub:"সমন্বয়, রাসায়নিক বিক্রিয়া ও তড়িৎ"},
+      {id:"sc8_4",t:"বিজ্ঞান মডেল টেস্ট — ০৪",sub:"অম্ল-ক্ষারক-লবণ, মহাকাশ ও খাদ্য-পুষ্টি"},
+      {id:"sc8_5",t:"বিজ্ঞান মডেল টেস্ট — ০৫",sub:"বাস্তুতন্ত্র ও পূর্ণাঙ্গ সিলেবাস সেট"}
+    ]
+  },
+  bgs:{
+    key:"bgs", rk:"bg8", title:"বাংলাদেশ ও বিশ্বপরিচয় — MCQ ও মডেল টেস্ট", short:"বাংলাদেশ ও বিশ্বপরিচয়",
+    sub:"৮ম শ্রেণি · জুনিয়র বৃত্তি ২০২৬ · পূর্ণমান ৫০", color:"#d97706", sc:"150", opt:"bn", marks:50, mcqN:15,
+    breakdown:"MCQ ১৫ · সংক্ষিপ্ত ৫ · সৃজনশীল ৩০",
+    items:[
+      {id:"bg8_1",t:"বাওবি মডেল টেস্ট — ০১",sub:"ঔপনিবেশিক যুগ, মুক্তিযুদ্ধ ও সংস্কৃতি"},
+      {id:"bg8_2",t:"বাওবি মডেল টেস্ট — ০২",sub:"সামাজিকীকরণ, অর্থনীতি ও রাষ্ট্রব্যবস্থা"},
+      {id:"bg8_3",t:"বাওবি মডেল টেস্ট — ০৩",sub:"দুর্যোগ, জনসংখ্যা ও সামাজিক সমস্যা"},
+      {id:"bg8_4",t:"বাওবি মডেল টেস্ট — ০৪",sub:"ক্ষুদ্র নৃগোষ্ঠী, প্রাকৃতিক সম্পদ ও জাতিসংঘ"},
+      {id:"bg8_5",t:"বাওবি মডেল টেস্ট — ০৫",sub:"টেকসই উন্নয়ন ও পূর্ণাঙ্গ সিলেবাস সেট"}
+    ]
+  }
+};
+
+const savedName = () => { try { return localStorage.getItem('hscName') || ''; } catch (e) { return ''; } };
+const $ = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const LBN = ["ক","খ","গ","ঘ"], LEN = ["A","B","C","D"];
+const bn = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const mmss = s => String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+const qs = new URLSearchParams(location.search);
+let subj = qs.get("s") || "britti";
+let M = MENU[subj] || null;
+let T = null, Q, i, st, tick, left;
+
+const head = (t, s, back) => `<div class="head no-p">${back ? `<a href="${back}" onclick="${back==='#'?'event.preventDefault();':''}" class="btn y" style="display:inline-block;width:auto;padding:6px 14px;font-size:13px;margin-bottom:10px">← ফিরে যান</a><br>` : ""}<h1>${t}</h1><p>${s || ""}</p></div>`;
+
+function subjTotal(sk){
+  return MENU[sk].items.reduce((sum, it) => sum + (COUNTS[it.id] || 0), 0);
+}
+
+function loadSet(id){
+  return new Promise((ok, no) => {
+    if (QDATA[id]) return ok(QDATA[id]);
+    const sc = document.createElement("script");
+    sc.src = "data/" + id + ".js";
+    sc.onload = () => ok(QDATA[id]);
+    sc.onerror = () => no(new Error("প্রশ্ন লোড হয়নি"));
+    document.head.appendChild(sc);
+  });
+}
+
+function loadAllForSubject(m){
+  return Promise.all(m.items.map(it => loadSet(it.id))).then(arr => {
+    const P = [], Qall = [];
+    arr.forEach(d => {
+      const base = P.length;
+      d.P.forEach(p => P.push(p));
+      d.Q.forEach(r => Qall.push([r[0], r[1] >= 0 ? base + r[1] : -1, r[2], r[3], r[4] || "", r[5] || "", r[6] || ""]));
+    });
+    return { P, Q: Qall, W: [] };
+  });
+}
+
+function brittiHome(){
+  clearInterval(tick);
+  subj = "britti"; M = null;
+  history.replaceState(null, "", "?s=britti");
+  const keys = ["bangla","english","math","science","bgs"];
+  const totalQ = keys.reduce((s, k) => s + subjTotal(k), 0);
+  $.innerHTML = head("🏆 জুনিয়র বৃত্তি পরীক্ষার পূর্ব প্রস্তুতি ২০২৬", "৮ম শ্রেণি · ৫টি বিষয় · ৪০০ নম্বর · ২৫টি মডেল টেস্ট (" + bn(totalQ) + "টি MCQ)", "../") + `
+  <div class="body">
+    <table class="tbl">
+      <tr><th class="c">ক্র.</th><th>বিষয়</th><th class="c">পূর্ণমান</th><th class="c">সেট</th></tr>
+      ${keys.map((k, idx) => `<tr>
+        <td class="c">${bn(idx+1)}</td>
+        <td><b>${esc(MENU[k].short)}</b><br><small style="opacity:.75">${esc(MENU[k].breakdown)}</small></td>
+        <td class="c"><b>${bn(MENU[k].marks)}</b></td>
+        <td class="c">৫টি</td>
+      </tr>`).join("")}
+      <tr><th colspan="2">সর্বমোট ৫টি বিষয়</th><th class="c">৪০০</th><th class="c">২৫টি</th></tr>
+    </table>
+    <h4 style="margin-top:4px">বিষয় বাছাই করুন (প্র্যাকটিস, সমাধান ও মডেল টেস্ট):</h4>
+    ${keys.map(k => {
+      const m = MENU[k];
+      return `<button class="btn" style="background:${m.color}" data-sk="${k}">${esc(m.short)} (${bn(m.marks)} নম্বর)<br><small>${bn(subjTotal(k))}টি MCQ · ৫টি পূর্ণাঙ্গ মডেল টেস্ট ও সমাধান</small></button>`;
+    }).join("")}
+    <div style="margin-top:16px;display:grid;gap:8px">
+      <a class="btn r" href="real/?s=bn8">🔒 রিয়েল এক্সাম (পেইড) — ১৫/২০/৩০/৪৫ MCQ • প্রিন্ট/PDF/Word + OMR</a>
+      <a class="btn" href="real/?s=bn8&omr=1" style="background:#1B6B3A">✅ OMR (ফ্রি) — পরীক্ষার কোড দিয়ে উত্তর মেলাও</a>
+    </div>
+  </div>`;
+  $.querySelectorAll("[data-sk]").forEach(b => b.onclick = () => {
+    subj = b.dataset.sk; M = MENU[subj];
+    history.replaceState(null, "", "?s=" + subj);
+    home();
+  });
+}
+
+function home(){
+  clearInterval(tick);
+  if (!M) return brittiHome();
+  const tot = subjTotal(M.key);
+  $.innerHTML = head(M.title, M.sub, "../") + `<div class="body">
+    <button class="btn y" id="allbr" style="padding:9px 14px;font-size:14px">🏆 ৪০০ নম্বরের সব ৫টি বিষয় দেখুন</button>
+    <button class="btn dark" id="mix">⚡ সব সেট একসাথে (মিশ্র MCQ প্র্যাকটিস)<br><small>${bn(tot)}টি প্রশ্ন — ২০, ৩০, ৪৫ বা সব প্রশ্নে পরীক্ষা দিন</small></button>
+    ${M.items.map(it => {
+      const n = COUNTS[it.id] || 0;
+      return `<button class="btn" data-i="${it.id}">${esc(it.t)}<br><small>${bn(n)}টি MCQ + লিখিত ও সমাধান</small></button>`;
+    }).join("")}
+    <div style="margin-top:16px;display:grid;gap:8px">
+      <a class="btn r" href="real/?s=${M.rk}">🔒 রিয়েল এক্সাম (পেইড) — ${bn(M.mcqN)}/৩০/৪৫ MCQ • প্রিন্ট/PDF/Word + OMR</a>
+      <a class="btn" href="real/?s=${M.rk}&omr=1" style="background:#1B6B3A">✅ OMR (ফ্রি) — পরীক্ষার কোড দিয়ে উত্তর মেলাও</a>
+    </div>
+  </div>`;
+  document.getElementById("allbr").onclick = brittiHome;
+  document.getElementById("mix").onclick = () => introAll();
+  $.querySelectorAll("[data-i]").forEach(b => b.onclick = () => intro(b.dataset.i));
+}
+
+function itemTitle(id){
+  if (id === "__all__") return M.short + " — সব সেট একসাথে";
+  const it = M.items.find(x => x.id === id);
+  return it ? it.t : id;
+}
+
+function introAll(){
+  $.innerHTML = head(esc(M.short + " — সব সেট একসাথে"), M.title, "#") + `<div class="body"><p class="note">সব প্রশ্ন লোড হচ্ছে...</p></div>`;
+  $.querySelector(".head a").onclick = e => { e.preventDefault(); home(); };
+  loadAllForSubject(M).then(D => setup("__all__", D)).catch(e => {
+    $.querySelector(".body").innerHTML = `<p class="note">⚠️ ${esc(e.message)} — ইন্টারনেট চেক করে আবার চেষ্টা করুন।</p>`;
+  });
+}
+
+function intro(id){
+  $.innerHTML = head(esc(itemTitle(id)), M.title, "#") + `<div class="body"><p class="note">প্রশ্ন লোড হচ্ছে...</p></div>`;
+  $.querySelector(".head a").onclick = e => { e.preventDefault(); home(); };
+  loadSet(id).then(D => setup(id, D)).catch(e => {
+    $.querySelector(".body").innerHTML = `<p class="note">⚠️ ${esc(e.message)} — ইন্টারনেট চেক করে আবার চেষ্টা করুন।</p>`;
+  });
+}
+
+function studySheet(id, D){
+  const L = M.opt === "en" ? LEN : LBN;
+  const nf = n => M.opt === "en" ? String(n) : bn(n);
+  const dot = M.opt === "en" ? "." : "।";
+  const wHtml = (D.W && D.W.length) ? D.W.map(sec => `
+    <h3 style="border-bottom:2px solid var(--p);padding-bottom:4px;margin-top:20px">${esc(sec.title)} <small style="font-weight:400">(${esc(sec.marksLabel)})</small></h3>
+    ${sec.instruction ? `<p style="font-size:13px;opacity:.8">${esc(sec.instruction)}</p>` : ""}
+    ${sec.items.map(it => `<div class="sol-box">
+      <b>${esc(it.label)}</b> ${it.chapter ? `<small style="opacity:.7">[${esc(it.chapter)}]</small> ` : ""}${esc(it.prompt)} ${it.subParts && it.subParts.length ? "" : `<b>(${nf(it.marks)})</b>`}
+      ${it.alternativePrompt ? `<div style="margin-top:4px"><i>${M.opt==="en"?"Or,":"অথবা,"}</i> ${esc(it.alternativePrompt)}</div>` : ""}
+      ${it.subParts && it.subParts.length ? `<div style="margin-top:6px;padding-left:10px">${it.subParts.map(sp => `<div><b>${esc(sp.label)}</b> ${esc(sp.text)} (${nf(sp.marks)})</div>`).join("")}</div>
+        <div class="sol-ans">${it.subParts.map(sp => `<div><b>${esc(sp.label)}</b> ${esc(sp.solution)}</div>`).join("")}</div>` : ""}
+      ${it.sampleAnswer ? `<div class="sol-ans"><b>নমুনা উত্তর:</b>\n${esc(it.sampleAnswer)}</div>` : ""}
+    </div>`).join("")}
+  `).join("") : "";
+
+  $.innerHTML = head(esc(itemTitle(id)), "সঠিক উত্তরসহ MCQ" + (wHtml ? " ও লিখিত সমাধান" : ""), "#") + `<div class="body">
+    <div class="no-p" style="display:flex;gap:8px;margin-bottom:14px">
+      <button class="btn g" id="pr" style="margin:0">🖨️ প্রিন্ট / PDF সেভ করুন</button>
+      <button class="btn" id="bk" style="margin:0">← পরীক্ষায় ফিরুন</button>
+    </div>
+    <h3 style="border-bottom:2px solid var(--p);padding-bottom:4px">বহুনির্বাচনি প্রশ্ন ও উত্তর (${bn(D.Q.length)}টি)</h3>
+    ${D.Q.map((r, k) => `<div class="sol-box">
+      ${r[1] >= 0 ? `<div class="pbox" style="font-size:13.5px;margin-bottom:6px">${esc(D.P[r[1]])}</div>` : ""}
+      <b>${nf(k+1)}${dot} ${esc(r[0])}</b>
+      <div style="margin-top:4px;font-size:14px">${r[2].map((o, j) => `<span style="display:inline-block;margin-right:14px">${L[j]}) ${esc(o)}</span>`).join("")}</div>
+      <div class="sol-ans">✅ সঠিক উত্তর: <b>${L[r[3]]}) ${esc(r[2][r[3]])}</b>${r[4] ? `<br>💡 ${esc(r[4])}` : ""}</div>
+    </div>`).join("")}
+    ${wHtml}
+  </div>`;
+  $.querySelector(".head a").onclick = e => { e.preventDefault(); setup(id, D); };
+  document.getElementById("bk").onclick = () => setup(id, D);
+  document.getElementById("pr").onclick = () => window.print();
+  window.scrollTo(0, 0);
+}
+
+function setup(id, D){
+  const n = D.Q.length;
+  const presets = [5, 10, 15, 20, 30, 45, 50, 75, 100].filter(x => x < n).concat([n]);
+  let pick = presets.includes(45) && id === "__all__" ? 45 : (presets.includes(20) ? 20 : n);
+  const hasWritten = D.W && D.W.length > 0;
+  $.innerHTML = head(esc(itemTitle(id)), M.title, "#") + `<div class="body">
+    <div class="stats">
+      <div class="stat"><b>${bn(n)}</b><span>প্রশ্নভান্ডারে আছে</span></div>
+      <div class="stat"><b>${bn(SECS)}s</b><span>প্রতি প্রশ্নে</span></div>
+      <div class="stat"><b id="tt">${mmss(pick*SECS)}</b><span>মোট সময়</span></div>
+    </div>
+    <button class="btn y" id="study">📥 উত্তরসহ সব MCQ ${hasWritten ? "ও লিখিত সমাধান " : ""}পড়ুন / PDF প্রিন্ট</button>
+    <p class="note" style="margin:-4px 0 6px">পরীক্ষা দেওয়ার আগে পড়ে প্রস্তুতি নিন — সঠিক উত্তর ও ব্যাখ্যাসহ ${bn(n)}টি MCQ${hasWritten ? " ও পূর্ণাঙ্গ লিখিত অংশ" : ""}।</p>
+    <h4>কত নম্বরের MCQ পরীক্ষা দিতে চান?</h4>
+    <div class="chips" id="chips">${presets.map(x => `<button type="button" class="chip ${x===pick?'on':''}" data-n="${x}">${x===n?'সব ('+bn(n)+')':bn(x)+'টি প্রশ্ন'}</button>`).join("")}</div>
+    <input id="cu" type="number" min="1" max="${n}" placeholder="অথবা নিজে লিখুন (১ – ${bn(n)})" inputmode="numeric">
+    <p class="note" style="text-align:left;margin:-6px 0 12px">প্রতিটি প্রশ্ন ১ নম্বর। প্রশ্ন প্রতিবার এলোমেলোভাবে বাছাই হবে।</p>
+    <ul style="line-height:1.9;padding-left:20px;margin-top:0">
+      <li>প্রতিটি প্রশ্নের জন্য ${bn(SECS)} সেকেন্ড সময় পাবেন।</li>
+      <li>উত্তর দিলেই সঠিক/ভুল ও ব্যাখ্যাসহ সঠিক উত্তর দেখতে পাবেন।</li>
+      <li>সময় শেষ হলে প্রশ্নটি ভুল ধরা হবে।</li>
+    </ul>
+    <input id="nm" placeholder="আপনার পূর্ণ নাম লিখুন" maxlength="40" value="${esc(savedName())}">
+    <button class="btn g" id="go">পরীক্ষা শুরু করুন</button>
+    <div style="margin-top:12px;display:grid;gap:8px">
+      <a class="btn r" href="real/?s=${M.rk}">🔒 রিয়েল এক্সাম (পেইড) — প্রিন্ট/PDF/Word + OMR</a>
+      <a class="btn" href="real/?s=${M.rk}&omr=1" style="background:#1B6B3A">✅ OMR (ফ্রি) — পরীক্ষার কোড দিয়ে উত্তর মেলাও</a>
+    </div>
+  </div>`;
+  $.querySelector(".head a").onclick = e => { e.preventDefault(); home(); };
+  document.getElementById("study").onclick = () => studySheet(id, D);
+  const tt = () => document.getElementById("tt").textContent = mmss(pick * SECS);
+  $.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    pick = +b.dataset.n; document.getElementById("cu").value = "";
+    $.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b));
+    tt();
+  });
+  document.getElementById("cu").oninput = e => {
+    const v = parseInt(e.target.value);
+    if (v >= 1) { pick = Math.min(v, n); $.querySelectorAll(".chip").forEach(x => x.classList.remove("on")); tt(); }
+  };
+  document.getElementById("go").onclick = () => {
+    const nm = document.getElementById("nm").value.trim(), cu = document.getElementById("cu").value;
+    if (cu !== "") { const v = parseInt(cu); if (!(v >= 1 && v <= n)) return alert("১ থেকে " + bn(n) + " এর মধ্যে সংখ্যা দিন।"); pick = v; }
+    if (nm.length < 2) return alert("শুরুর আগে আপনার নাম লিখুন।");
+    try { localStorage.setItem("hscName", nm); } catch (e) {}
+    start(id, nm, D, pick);
+  };
+}
+
+function start(id, name, D, count){
+  const idx = D.Q.map((_, k) => k);
+  for (let k = idx.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [idx[k], idx[j]] = [idx[j], idx[k]]; }
+  Q = idx.slice(0, count).map(k => { const r = D.Q[k]; return { q:r[0], p:r[1]>=0?D.P[r[1]]:"", o:r[2], a:r[3], e:r[4]||"" }; });
+  T = { id, name, ans:[], used:0, D }; i = 0; show();
+}
+
+function show(){
+  clearInterval(tick); st = { done:false, t0:Date.now() }; left = SECS;
+  const q = Q[i], L = M.opt === "en" ? LEN : LBN;
+  $.innerHTML = `<div class="bar"><span>প্রশ্ন ${bn(i+1)}/${bn(Q.length)}</span><span>মোট: <b id="tot">${mmss(T.used)}</b> / ${mmss(Q.length*SECS)}</span><span class="tq" id="tq">⏱ ${bn(left)}</span></div>
+    <div class="prog"><i style="width:${i/Q.length*100}%"></i></div>
+    <div class="body">${q.p?`<div class="pbox">${esc(q.p)}</div>`:""}<div class="qt">${esc(q.q)}</div><div id="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${L[j]}. ${esc(o)}</button>`).join("")}</div><div id="fb"></div></div>`;
+  $.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.j));
+  tick = setInterval(() => {
+    left--; const el = document.getElementById("tq");
+    if (el) { el.textContent = "⏱ " + bn(Math.max(left, 0)); el.classList.toggle("low", left <= 10); }
+    const tt = document.getElementById("tot"); if (tt) tt.textContent = mmss(T.used + Math.min(SECS, Math.round((Date.now() - st.t0) / 1000)));
+    if (left <= 0) answer(-1);
+  }, 1000);
+}
+
+function answer(j){
+  if (st.done) return; st.done = true; clearInterval(tick);
+  const q = Q[i], L = M.opt === "en" ? LEN : LBN, spent = Math.min(SECS, Math.round((Date.now() - st.t0) / 1000));
+  T.used += spent; T.ans.push(j);
+  const ok = j === q.a;
+  $.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add("right"); else if (k === j) b.classList.add("wrong"); });
+  const msg = j < 0 ? `<div class="fb to">⏰ সময় শেষ! সঠিক উত্তর: <b>${L[q.a]}. ${esc(q.o[q.a])}</b></div>`
+    : ok ? `<div class="fb ok">✅ সঠিক উত্তর!</div>`
+    : `<div class="fb no">❌ ভুল হয়েছে। সঠিক উত্তর: <b>${L[q.a]}. ${esc(q.o[q.a])}</b></div>`;
+  document.getElementById("fb").innerHTML = msg + (q.e ? `<div class="fb" style="background:var(--soft)">💡 ${esc(q.e)}</div>` : "") +
+    `<button class="btn" id="nx">${i+1<Q.length?"পরের প্রশ্ন →":"ফলাফল দেখুন"}</button>`;
+  document.getElementById("tot").textContent = mmss(T.used);
+  document.getElementById("nx").onclick = () => { i++; i < Q.length ? show() : result(); };
+}
+
+function result(){
+  const L = M.opt === "en" ? LEN : LBN;
+  const score = Q.reduce((s, q, k) => s + (T.ans[k] === q.a ? 1 : 0), 0), pct = Math.round(score / Q.length * 100);
+  const title = itemTitle(T.id);
+  $.innerHTML = head(esc(T.name), "আপনার ফলাফল") + `<div class="body">
+    <div class="stats"><div class="stat"><b>${bn(score)}/${bn(Q.length)}</b><span>নম্বর</span></div><div class="stat"><b>${bn(pct)}%</b><span>শতকরা</span></div><div class="stat"><b>${mmss(T.used)}</b><span>সময় লেগেছে</span></div></div>
+    <div id="sv" class="note">📤 ফলাফল প্রস্তুত...</div><br>
+    <button class="btn g" id="again">আবার চেষ্টা করুন</button>
+    <button class="btn" id="hm">অন্য মডেল টেস্ট</button>
+    <h3>উত্তর পর্যালোচনা</h3>` +
+    Q.map((q, k) => {
+      const a = T.ans[k], m = a === q.a ? "✅" : a < 0 ? "⏰" : "❌";
+      return `<div class="rv">${q.p?`<div class="pbox" style="font-size:13px">${esc(q.p)}</div>`:""}<b style="white-space:pre-line">${m} ${bn(k+1)}. ${esc(q.q)}</b><br>আপনার উত্তর: ${a<0?"উত্তর দেননি":L[a]+". "+esc(q.o[a])}<br>সঠিক উত্তর: ${L[q.a]}. ${esc(q.o[q.a])}${q.e?`<br><span style="opacity:.85">💡 ${esc(q.e)}</span>`:""}</div>`;
+    }).join("") + `</div>`;
+  window.scrollTo(0, 0);
+  document.getElementById("again").onclick = () => setup(T.id, T.D);
+  document.getElementById("hm").onclick = home;
+  submit({ name:T.name, section:"৮ম শ্রেণি " + M.short + " — " + title + " (" + Q.length + " নম্বরের পরীক্ষা)", score, total:Q.length, percent:pct+"%", time:mmss(T.used), date:new Date().toLocaleString("en-GB") });
+}
+
+function submit(d){
+  const el = document.getElementById("sv");
+  if (!FORM.url) { el.textContent = "✅ মূল্যায়ন সম্পন্ন হয়েছে।"; return; }
+  const body = new URLSearchParams();
+  for (const k in FORM.fields) if (FORM.fields[k]) body.append(FORM.fields[k], d[k]);
+  fetch(FORM.url, { method:"POST", mode:"no-cors", body })
+    .then(() => { el.textContent = "✅ ফলাফল জমা হয়েছে।"; })
+    .catch(() => { el.textContent = "⚠️ ফলাফল জমা হয়নি (ইন্টারনেট চেক করুন)।"; });
+}
+
+home();
+</script>
+</body>
+</html>

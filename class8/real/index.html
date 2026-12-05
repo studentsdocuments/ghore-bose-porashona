@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>রিয়েল এক্সাম — ৮ম শ্রেণি | ঘরে বসে পড়াশোনা</title>
+<link rel="icon" href="../../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F3864;--ok:#1B6B3A;--okb:#e6f3ea;--bad:#b3261e;--badb:#fbeae8;--line:#c9d3e6;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:#e9eef7;font:16px/1.5 "Hind Siliguri","Nirmala UI","Noto Sans Bengali",sans-serif;color:#1b2433}
+.w{max-width:900px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:12px}
+.hd{background:var(--ink);color:#fff;text-align:center;padding:12px;border-radius:5px;margin-bottom:12px}
+.hd h1{margin:0;font-size:1.3rem}
+.hd p{margin:2px 0 0;opacity:.85}
+button,.btn{font:inherit;background:var(--ink);color:#fff;border:0;border-radius:5px;padding:10px 20px;cursor:pointer;text-decoration:none;display:inline-block;font-weight:600}
+.btn.g{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ok{background:var(--ok);color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{padding:6px 12px;border-radius:5px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{padding:5px 12px;border-radius:16px;border:1.5px solid var(--line);background:#f8fafc;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+input{font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:5px;width:100%}
+.act{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.msg{padding:10px 14px;border-radius:5px;background:#fff4cc;border-left:4px solid #e0a800;margin:10px 0}
+.omr{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 18px;margin:12px 0}
+.row{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:6px}
+.row .n{width:26px;text-align:right;font-weight:700;color:var(--bad)}
+.b{width:34px;height:34px;border-radius:50%;border:2px solid var(--bad);background:#fff;color:var(--bad);font-weight:700;padding:0;cursor:pointer}
+.b[aria-pressed="true"]{background:#111;border-color:#111;color:#fff}
+.b.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.b.ring{border-color:var(--ok);color:var(--ok);box-shadow:0 0 0 3px #bfe2ca}
+.b.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.row.r{background:var(--okb)}.row.x{background:var(--badb)}
+.big{font-size:3rem;font-weight:700;color:var(--ink)}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid var(--line);padding:5px 8px;text-align:left}
+th{background:#f3f6fc}
+.fb{margin:6px 0;padding:6px 10px;background:#f9f9f9;border-left:3px solid var(--bad);font-size:.92rem}
+.sheet{width:198mm;height:285mm;background:#fff;color:#000;border:1px solid #888;display:flex;flex-direction:column;overflow:hidden;font-size:9px;line-height:1.22}
+.sheet .ph{text-align:left;border:0;padding:0;margin:0}
+.sheet .cols{display:flex;gap:2.2mm;flex:none;overflow:hidden}
+.sheet .col{flex:1;overflow:hidden;min-width:0}
+.sheet .col+.col{border-left:1px solid #999;padding-left:2.2mm}
+.sheet .q{margin:0 0 .45em}
+.sheet .st{white-space:pre-line;background:#f2f2f2;border-left:2px solid #777;padding:1px 4px;margin:1px 0;font-size:.92em}
+.sheet .o{display:flex;flex-wrap:wrap;gap:0 .9em}
+.sheet .ft{font-size:.8em;text-align:center;border-top:1px solid #999;margin-top:auto;padding-top:1px}
+.sheet .top{display:flex;justify-content:flex-end;font-weight:700;font-size:1.1em;line-height:1.1}
+.sheet .ttl{text-align:center;line-height:1.2}
+.sheet .ttl h2{margin:0;font-size:1.35em}
+.sheet .ttl h3{margin:0;font-size:1.15em}
+.sheet .ttl .sy{font-size:.9em}
+.sheet .info{display:flex;justify-content:space-between;align-items:flex-start;margin:2px 0}
+.sheet .info .r{text-align:right;line-height:1.35}
+.sheet .bx{display:inline-block;border:1px solid #000;padding:0 4px;font-weight:700;margin-left:3px}
+.sheet .bx i{font-style:normal;display:inline-block;border:1px solid #000;padding:0 3px;margin:0 1px}
+.sheet .ins{border-top:1px solid #000;border-bottom:1px solid #000;padding:1px 3px;font-size:.82em;text-align:justify;line-height:1.25;margin-bottom:3px}
+.wsheet{background:#fff;color:#000;border:1px solid #888;padding:18px 22px;margin-top:14px;font-size:13.5px;line-height:1.5}
+.wsheet h3{font-size:15px;border-bottom:1px solid #444;padding-bottom:2px;margin:14px 0 6px}
+.witem{margin-bottom:10px;break-inside:avoid}
+#swo{margin:0 auto;overflow:hidden}
+#sw{transform-origin:top left;width:198mm}
+@media print{
+  @page{size:A4;margin:6mm}
+  body{background:#fff}
+  .no-p{display:none!important}
+  .w{padding:0;max-width:none}
+  #swo{width:auto!important;height:auto!important;overflow:visible!important}
+  #sw{transform:none!important}
+  .sheet,.wsheet{border:0;margin:0;padding:0}
+  .pb{page-break-before:always;break-before:page}
+}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script src="../data/counts.js"></script>
+<script>
+/* ===== সেটিংস (HSC ICT-র মতোই একই Apps Script ও বিকাশ নম্বর) ===== */
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbwmlMMbFpyvxdC5dsvwENxrM5hkLR5lL3xg_s6MpXaLPQ4rWkC7P_Rf9o00f3Zzk04/exec";
+const PAY={bKash:"01757803397"},FEE=""; // FEE: যেমন "৫০ টাকা" লিখলে দেখাবে; ফাঁকা থাকলে দেখাবে না
+const YEAR=2026,EXAM_TITLE="জুনিয়র বৃত্তি পরীক্ষার পূর্ব প্রস্তুতি ২০২৬";
+const SETS=["পদ্মা","মেঘনা","সুরমা","কর্ণফুলী","তিস্তা","পশুর","মধুমতী","কপোতাক্ষ","বুড়িগঙ্গা","শীতলক্ষ্যা","বিজয়","কেওক্রাডং","তাজিংডং","সাজেক","চিম্বুক"];
+const SUBJ={
+  bn8:{t:"বাংলা",full:"বাংলা (সাহিত্য-কণিকা, আনন্দপাঠ, ব্যাকরণ ও নির্মিতি)",back:"bangla",sc:"101",opt:"bn",defN:20,marks:100,wdur:"২ ঘণ্টা ৪০ মিনিট",ids:["bn8_1","bn8_2","bn8_3","bn8_4","bn8_5"],names:["মডেল সেট ০১","মডেল সেট ০২","মডেল সেট ০৩","মডেল সেট ০৪","মডেল সেট ০৫"]},
+  en8:{t:"ইংরেজি",full:"ইংরেজি (English For Today, Grammar & Composition)",back:"english",sc:"107",opt:"en",defN:20,marks:100,wdur:"2 Hours 40 Minutes",ids:["en8_1","en8_2","en8_3","en8_4","en8_5"],names:["Model Set 01","Model Set 02","Model Set 03","Model Set 04","Model Set 05"]},
+  mt8:{t:"গণিত",full:"গণিত",back:"math",sc:"109",opt:"bn",defN:20,marks:100,wdur:"২ ঘণ্টা ৩৫ মিনিট",ids:["mt8_1","mt8_2","mt8_3","mt8_4","mt8_5"],names:["মডেল সেট ০১","মডেল সেট ০২","মডেল সেট ০৩","মডেল সেট ০৪","মডেল সেট ০৫"]},
+  sc8:{t:"বিজ্ঞান",full:"বিজ্ঞান",back:"science",sc:"127",opt:"bn",defN:15,marks:50,wdur:"১ ঘণ্টা ১৫ মিনিট",ids:["sc8_1","sc8_2","sc8_3","sc8_4","sc8_5"],names:["মডেল সেট ০১","মডেল সেট ০২","মডেল সেট ০৩","মডেল সেট ০৪","মডেল সেট ০৫"]},
+  bg8:{t:"বাওবি",full:"বাংলাদেশ ও বিশ্বপরিচয়",back:"bgs",sc:"150",opt:"bn",defN:15,marks:50,wdur:"১ ঘণ্টা ১৫ মিনিট",ids:["bg8_1","bg8_2","bg8_3","bg8_4","bg8_5"],names:["মডেল সেট ০১","মডেল সেট ০২","মডেল সেট ০৩","মডেল সেট ০৪","মডেল সেট ০৫"]}
+};
+const ALIAS={bangla:"bn8",english:"en8",math:"mt8",science:"sc8",bgs:"bg8"};
+const PRESET_MAP={};
+Object.keys(SUBJ).forEach(k=>{
+  const base={bn8:801000,en8:807000,mt8:809000,sc8:827000,bg8:850000}[k];
+  SUBJ[k].ids.forEach((id,i)=>{PRESET_MAP[String(base+i+1)]={sk:k,id,idx:i};});
+});
+/* ================================================================== */
+
+const LBN=["ক","খ","গ","ঘ"],LEN=["A","B","C","D"];
+const labelsFor=()=>S.opt==="en"?LEN:LBN;
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const nf=n=>S.opt==="en"?String(n):bn(n);
+const normCode=s=>String(s||"").trim().toLowerCase().replace(/[০-৯]/g,c=>String("০১২৩৪৫৬৭৮৯".indexOf(c)));
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const qs=new URLSearchParams(location.search),app=document.getElementById("app");
+const foreign=(subj,code)=>{const pf=String(code||"").includes("-")?String(code).split("-")[0]:"";return !!((subj&&!SUBJ[subj])||(pf&&!SUBJ[pf]));};
+
+const rawS=qs.get("s")||"bn8";
+let sk=SUBJ[rawS]?rawS:(ALIAS[rawS]||"bn8"),S=SUBJ[sk],N=S.defN,incWritten=true,ex=null,ans=[],t0=0,viewMode="paper";
+
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const shuf=(arr,r)=>{for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;};
+const load=id=>new Promise((ok,no)=>{if(QDATA[id])return ok(QDATA[id]);const s=document.createElement("script");s.src="../data/"+id+".js";s.onload=()=>ok(QDATA[id]);s.onerror=()=>no(new Error("প্রশ্ন লোড হয়নি: "+id));document.head.appendChild(s);});
+
+function build(seed,sel,count){
+  const r=rng(seed);
+  const pools=sel.map(c=>({c,id:S.ids[c],l:shuf(QDATA[S.ids[c]].Q.map((_,i)=>i).filter(i=>{const q=QDATA[S.ids[c]].Q[i];return q[2]&&q[2].length===4;}),r)}));
+  const order=shuf(pools.slice(),r),pick=[];
+  while(pick.length<count&&order.some(p=>p.l.length))
+    for(const p of order){if(pick.length>=count)break;if(p.l.length)pick.push([p,p.l.shift()]);}
+  shuf(pick,r);
+  {
+    const g=[],f={};
+    pick.forEach(x=>{
+      const q=QDATA[x[0].id].Q[x[1]],k=q[1]>=0?x[0].id+":"+q[1]:null;
+      if(k&&f[k]!==undefined)g[f[k]].push(x);
+      else{if(k)f[k]=g.length;g.push([x]);}
+    });
+    pick.length=0;g.forEach(a=>a.forEach(x=>pick.push(x)));
+  }
+  return pick.map(([p,i])=>{
+    const q=QDATA[p.id].Q[i];
+    return{c:p.c,t:q[0],o:q[2],a:q[3],p:q[1]>=0?QDATA[p.id].P[q[1]]:""};
+  });
+}
+
+let auth=null;
+try{auth=JSON.parse(localStorage.getItem("rx:auth"));}catch(e){}
+const authQ=()=>auth?{email:auth.email,key:auth.key}:{};
+const api=async(params,body)=>{
+  const r=await fetch(SCRIPT_URL+(body?"":"?"+new URLSearchParams({...params,...authQ()})),body?{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({...body,...authQ()})}:{});
+  return r.json();
+};
+const logout=()=>{auth=null;try{localStorage.removeItem("rx:auth");}catch(e){}gate();};
+const hd=(t,p)=>`<div class="hd no-p"><h1>${t}</h1><p>${p||""}</p></div>`;
+
+function gate(m){
+  app.innerHTML=hd("🔒 রিয়েল এক্সাম (পেইড)","৮ম শ্রেণি · "+S.t)+`<div class="card">${m?`<div class="msg">${esc(m)}</div>`:""}
+  <h3 style="margin-top:0">অ্যাক্সেস আছে?</h3>
+  <p>অ্যাপ্রুভ হওয়ার পর Gmail-এ পাঠানো অ্যাক্সেস কী দিয়ে ঢোকো (একবার দিলেই এই ফোনে মনে থাকবে — HSC/অন্য শ্রেণির একই কী এখানেও কাজ করবে)।</p>
+  <input id="gm" type="email" placeholder="তোমার Gmail">
+  <input id="ky" placeholder="অ্যাক্সেস কী" style="margin-top:8px" autocapitalize="characters">
+  <div class="act"><button id="vf">ঢোকো</button></div><hr>
+  <h3>অ্যাক্সেস চাই</h3>
+  <p>বিকাশ (Send Money): <b>${esc(PAY.bKash)}</b>${FEE?" • ফি: <b>"+esc(FEE)+"</b>":""}<br>পেমেন্টের পর নিচের ফর্ম পূরণ করো। যাচাই হলে তোমার Gmail-এ অ্যাক্সেস কী যাবে।</p>
+  <input id="rn" placeholder="নাম">
+  <input id="re" type="email" placeholder="Gmail (এই Gmail-এ কী যাবে)" style="margin-top:8px">
+  <input id="rp" type="tel" placeholder="মোবাইল নম্বর" style="margin-top:8px">
+  <input id="rt" placeholder="বিকাশ TrxID" style="margin-top:8px">
+  <div class="act"><button id="rq" class="g btn">অ্যাক্সেসের অনুরোধ পাঠাও</button></div>
+  <p style="text-align:center"><a href="../?s=${S.back}">← ফিরে যান</a> • <a href="?s=${sk}&omr=1">✅ শুধু OMR (ফ্রি)</a></p></div>`;
+  vf.onclick=async()=>{
+    const e=gm.value.trim().toLowerCase(),k=ky.value.trim().toUpperCase();
+    if(!e||!k)return alert("Gmail ও কী দাও।");
+    vf.disabled=true;
+    try{
+      auth={email:e,key:k};
+      const d=await api({action:"rxcheck"});
+      if(!d.ok)throw new Error(d.error);
+      auth={email:e,key:k,name:d.name};
+      try{localStorage.setItem("rx:auth",JSON.stringify(auth));}catch(x){}
+      home();
+    }catch(x){auth=null;vf.disabled=false;gate(x.message||"যাচাই হয়নি");}
+  };
+  rq.onclick=async()=>{
+    rq.disabled=true;
+    try{
+      const d=await api(null,{action:"rxrequest",name:rn.value,email:re.value,phone:rp.value,trx:rt.value});
+      if(!d.ok)throw new Error(d.error);
+      gate("✔ অনুরোধ পাঠানো হয়েছে। অ্যাপ্রুভ হলে Gmail-এ অ্যাক্সেস কী পাবে (স্প্যাম ফোল্ডারও দেখো)।");
+    }catch(x){rq.disabled=false;alert(x.message||"পাঠানো যায়নি");}
+  };
+}
+
+async function start(code,sel,withW){
+  app.innerHTML='<div class="card">প্রশ্ন সাজানো হচ্ছে…</div>';
+  ex=null;viewMode="paper";
+  try{
+    if(code){
+      const cc=normCode(code);
+      const pm=PRESET_MAP[cc];
+      if(pm){
+        sk=pm.sk;S=SUBJ[sk];
+        const D=await load(pm.id);
+        const qsArr=D.Q.map(r=>({c:pm.idx,t:r[0],o:r[2],a:r[3],p:r[1]>=0?D.P[r[1]]:"",e:r[4]||""}));
+        ex={code:cc,qs:qsArr,ws:D.W||[],local:true};
+      }else{
+        const d=await api({action:"realset",code:cc});
+        if(!d.ok)throw new Error(d.error);
+        const pre=d.subject||d.code.split("-")[0];
+        if(foreign(d.subject,d.code))throw new Error("এই কোডটি ৮ম শ্রেণির নয়।");
+        if(SUBJ[pre]){sk=pre;S=SUBJ[sk];}
+        ex={code:d.code,qs:JSON.parse(d.qs),ws:[]};
+      }
+    }else{
+      await Promise.all(sel.map(c=>load(S.ids[c])));
+      const wSrc=withW?(QDATA[S.ids[sel[0]]].W||[]):[];
+      for(let t=0;t<4&&!ex;t++){
+        const c=String(Math.floor(100000+Math.random()*900000));
+        const q=build(Math.floor(Math.random()*4e9),sel,N);
+        const r=await api(null,{action:"saveset",code:c,subject:sk,qs:JSON.stringify(q)});
+        if(r.ok)ex={code:c,qs:q,ws:wSrc};
+        else if(!r.dup)throw new Error(r.error||"সেভ হয়নি");
+      }
+      if(!ex)throw new Error("কোড বানানো যায়নি, আবার চেষ্টা করো।");
+    }
+  }catch(e){
+    if(/অ্যাক্সেস/.test(e.message))return logout(),gate(e.message);
+    return home("সমস্যা: "+e.message+" (ইন্টারনেট দেখে আবার চেষ্টা করো)");
+  }
+  ans=Array(ex.qs.length).fill(null);
+  paper();
+}
+
+function home(m){
+  const list='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 14px">'+
+    S.ids.map((id,c)=>{const n=COUNTS[id]||0;return`<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="ch" value="${c}" checked style="width:auto"><span>${esc(S.names[c])} <small>(${bn(n)}টি MCQ)</small></span></label>`;}).join("")+
+    '</div>';
+  const countOpts=[15,20,25,30,45];
+  app.innerHTML=hd("🔴 রিয়েল এক্সাম — ৮ম শ্রেণি",S.full+" • "+bn(N)+"টি MCQ")+`<div class="card">${m?`<div class="msg">${esc(m)}</div>`:""}
+  <div class="tabs">${Object.keys(SUBJ).map(k=>`<button type="button" class="tab ${k===sk?'on':''}" data-sk="${k}">${esc(SUBJ[k].t)} (${bn(SUBJ[k].marks)})</button>`).join("")}</div>
+  <b>কোন কোন মডেল সেট থেকে MCQ প্রশ্ন চাও?</b>
+  <div style="margin:6px 0"><button class="g btn" id="al" style="padding:5px 12px">সব বাছো</button> <button class="g btn" id="nn" style="padding:5px 12px">সব বাদ</button> <span id="tot" style="margin-left:8px;font-size:14px"></span></div>
+  ${list}
+  <div style="margin-top:14px"><b>কয়টি MCQ প্রশ্ন থাকবে?</b>
+    <div class="chips">${countOpts.map(c=>`<button type="button" class="chip ${c===N?'on':''}" data-n="${c}">${bn(c)}টি প্রশ্ন</button>`).join("")}</div>
+  </div>
+  <label style="display:flex;gap:8px;align-items:center;margin:8px 0 4px;font-size:14.5px;cursor:pointer">
+    <input type="checkbox" id="wchk" ${incWritten?"checked":""} style="width:auto">
+    <span>লিখিত অংশ (সৃজনশীল/রচনামূলক — ${bn(S.marks-S.defN)} নম্বর) প্রশ্নপত্রে যুক্ত করো</span>
+  </label>
+  <div class="act"><button id="go">নতুন রিয়েল এক্সাম তৈরি করো</button></div>
+  <hr><p style="text-align:center;margin-bottom:8px">আগে তৈরি করা পরীক্ষার কোড অথবা নির্ধারিত কোড আছে?</p>
+  <div style="display:flex;gap:8px;max-width:440px;margin:auto"><input id="cd" placeholder="যেমন 530594 বা 801001"><button id="rs" class="g btn">চালু করো</button></div>
+  <p style="text-align:center;font-size:12.5px;color:#556;margin-top:8px">নির্ধারিত কোড: বাংলা 801001–05 · ইংরেজি 807001–05 · গণিত 809001–05 · বিজ্ঞান 827001–05 · বাওবি 850001–05</p>
+  <p style="text-align:center;margin-top:14px"><a href="../?s=${S.back}">← ফিরে যান</a> • <a href="?s=${sk}&omr=1">✅ OMR (ফ্রি)</a> • <a href="#" id="lo">এই ফোন থেকে লগআউট</a></p></div>`;
+  app.querySelectorAll("[data-sk]").forEach(b=>b.onclick=()=>{sk=b.dataset.sk;S=SUBJ[sk];N=S.defN;history.replaceState(null,"","?s="+sk);home();});
+  app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{N=+b.dataset.n;home();});
+  wchk.onchange=()=>{incWritten=wchk.checked;};
+  lo.onclick=e=>{e.preventDefault();logout();};
+  const bx=[...app.querySelectorAll(".ch")],sel=()=>bx.filter(x=>x.checked).map(x=>+x.value);
+  const tt=()=>{const n=sel().reduce((a,c)=>a+(COUNTS[S.ids[c]]||0),0);tot.textContent="বাছাই: "+bn(sel().length)+"টি সেট • মোট "+bn(n)+"টি প্রশ্ন"+(n&&n<N?" ("+bn(N)+"-এর কম, যতগুলো আছে ততগুলোই আসবে)":"");};
+  bx.forEach(x=>x.onchange=tt);tt();
+  al.onclick=()=>{bx.forEach(x=>x.checked=true);tt();};
+  nn.onclick=()=>{bx.forEach(x=>x.checked=false);tt();};
+  go.onclick=()=>{const c=sel();if(!c.length)return alert("কমপক্ষে একটি সেট বাছো।");start(null,c,incWritten);};
+  rs.onclick=()=>{if(cd.value.trim())start(cd.value.trim());};
+}
+
+const mt=()=>{const num=ex.code.split("-").pop();return{num,setName:SETS[(parseInt(num)||0)%SETS.length]};};
+const $$=id=>document.getElementById(id),NQ=()=>ex.qs?ex.qs.length:ex.n;
+const H2C="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",JSPDF="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+
+function writtenHtml(num,setName){
+  if(!ex.ws||!ex.ws.length)return"";
+  const wm=S.marks-S.defN;
+  return`<div class="wsheet pb">
+    <div style="text-align:right;font-weight:700;font-size:13px">${num}/${YEAR}</div>
+    <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px">
+      <h2 style="margin:0;font-size:18px">${EXAM_TITLE}</h2>
+      <div style="font-weight:700;font-size:15px">${esc(S.full)} — লিখিত অংশ</div>
+      <div style="font-size:12.5px">[সময়— ${esc(S.wdur)} · পূর্ণমান— ${bn(wm)} · সেট: ${setName}]</div>
+    </div>
+    ${ex.ws.map(sec=>`<h3>${esc(sec.title)} <span style="float:right;font-size:12.5px;font-weight:600">${esc(sec.marksLabel)}</span></h3>
+      ${sec.instruction?`<p style="font-size:12px;margin:0 0 6px;color:#444">${esc(sec.instruction)}</p>`:""}
+      ${sec.items.map(it=>`<div class="witem">
+        <div style="display:flex;justify-content:space-between;gap:10px">
+          <div style="white-space:pre-line"><b>${esc(it.label)}</b> ${it.chapter?`<span style="font-size:12px;color:#555">[${esc(it.chapter)}]</span> `:""}${esc(it.prompt)}</div>
+          ${it.subParts&&it.subParts.length?"":`<b style="white-space:nowrap">${nf(it.marks)}</b>`}
+        </div>
+        ${it.alternativePrompt?`<div style="padding-left:18px;white-space:pre-line"><i>${S.opt==="en"?"Or,":"অথবা,"}</i> ${esc(it.alternativePrompt)}</div>`:""}
+        ${it.subParts&&it.subParts.length?`<div style="padding-left:20px;margin-top:2px">${it.subParts.map(sp=>`<div style="display:flex;justify-content:space-between;gap:10px"><span style="white-space:pre-line"><b>${esc(sp.label)}</b> ${esc(sp.text)}</span><b style="white-space:nowrap">${nf(sp.marks)}</b></div>`).join("")}</div>`:""}
+      </div>`).join("")}`).join("")}
+    <div style="text-align:center;font-size:11.5px;border-top:1px solid #999;margin-top:14px;padding-top:4px">কোড: ${num} • সেট: ${setName} • বিষয় কোড: ${bn(S.sc)}</div>
+  </div>`;
+}
+
+function paper(){
+  const L=labelsFor(),dot=S.opt==="en"?".":"।";
+  const num=mt().num,setName=mt().setName;
+  if(viewMode==="key"){
+    app.innerHTML=`<div class="no-p">${hd("উত্তরমালা ও সমাধান",S.full+" • কোড: "+ex.code)}
+      <div class="act"><button class="g btn" id="bp">← প্রশ্নপত্র</button><button id="pk">🖨️ প্রিন্ট</button><button id="om" class="ok btn">✅ OMR ভরাট করো</button></div></div>
+      <div class="card">
+        <h2 style="margin:0 0 4px">${EXAM_TITLE} — ${esc(S.t)} (উত্তরমালা)</h2>
+        <p style="margin:0 0 12px;font-size:13.5px;color:#444">কোড: <b>${num}</b> • সেট: <b>${setName}</b></p>
+        <table><tr><th style="width:48px">নং</th><th>সঠিক উত্তর</th></tr>
+        ${ex.qs.map((q,i)=>`<tr><td>${nf(i+1)}</td><td><b>${L[q.a]})</b> ${esc(q.o[q.a])}${q.e?`<br><small style="color:#444">${esc(q.e)}</small>`:""}</td></tr>`).join("")}
+        </table>
+        ${(ex.ws||[]).map(sec=>`<h3 style="margin-top:18px;border-bottom:1px solid #888">${esc(sec.title)} — নমুনা সমাধান</h3>
+          ${sec.items.map(it=>`<div style="border:1px solid var(--line);border-radius:6px;padding:10px;margin-bottom:8px">
+            <b>${esc(it.label)}</b> ${it.chapter?esc(it.chapter):""}
+            ${it.subParts?it.subParts.map(sp=>`<div style="white-space:pre-line;margin-top:3px"><b>${esc(sp.label)}</b> ${esc(sp.solution)}</div>`).join(""):""}
+            ${it.sampleAnswer?`<div style="white-space:pre-line;margin-top:4px">${esc(it.sampleAnswer)}</div>`:""}
+          </div>`).join("")}`).join("")}
+      </div>`;
+    bp.onclick=()=>{viewMode="paper";paper();};
+    pk.onclick=()=>print();
+    om.onclick=()=>{t0=Date.now();omr();};
+    return;
+  }
+
+  const seen={},mem={};
+  ex.qs.forEach((x,i)=>{if(x.p)(mem[x.p]=mem[x.p]||[]).push(i+1);});
+  const lab=m=>m.length<2?bn(m[0])+" নং প্রশ্নের":m.slice(0,-1).map(bn).join(", ")+" ও "+bn(m[m.length-1])+" নং প্রশ্নের";
+  const h=ex.qs.map((x,i)=>{
+    let st="";
+    if(x.p){
+      if(seen[x.p]!==undefined)st=`<div class="st">উদ্দীপক: ${bn(seen[x.p]+1)} নং প্রশ্নের মতো</div>`;
+      else{seen[x.p]=i;st=`<div class="st"><i>নিচের উদ্দীপকটি পড়ো এবং ${lab(mem[x.p])} উত্তর দাও:</i>\n${esc(x.p)}</div>`;}
+    }
+    return`<div class="q">${st}<b>${nf(i+1)}${dot}</b> ${esc(x.t)}<div class="o">${x.o.map((o,k)=>`<span>${L[k]}) ${esc(o)}</span>`).join("")}</div></div>`;
+  });
+  const w=h.map(x=>x.replace(/<[^>]*>/g,"").length+25),tot=w.reduce((a,b)=>a+b,0);
+  let k=1,best=1e9,acc=0;
+  for(let i=1;i<h.length;i++){acc+=w[i-1];const m=Math.max(acc,tot-acc);if(m<best){best=m;k=i;}}
+  ex._l=h.slice(0,k).join("");ex._r=h.slice(k).join("");
+  const mcqMin=Math.max(15,Math.round(ex.qs.length*(sk==="mt8"?1.25:1)));
+
+  app.innerHTML=`<div class="no-p">${hd("প্রশ্নপত্র তৈরি হয়েছে","এক্সাম কোড: "+ex.code+" • সেট: "+setName)}
+    <div class="msg">কোডটি লিখে রাখো। প্রিন্ট করে পরীক্ষা দাও, তারপর OMR ভরাট করো। <b>OMR ফ্রি</b> — কোড দিলে যে কেউ উত্তর মেলাতে পারবে।</div>
+    <div class="act">
+      <button id="pr">🖨️ প্রিন্ট</button>
+      <button id="dp" class="g btn">⬇️ PDF ডাউনলোড</button>
+      <button id="dw" class="g btn">⬇️ Word ডাউনলোড</button>
+      <button id="vk" class="g btn">📖 উত্তরমালা</button>
+      <button id="om" class="ok btn">✅ OMR ভরাট করো</button>
+      <button id="hm" class="g btn">← নতুন সেট</button>
+    </div></div>
+    <div id="swo"><div id="sw"><div class="sheet" id="sheet">
+      <div class="ph">
+        <div class="top"><span>${num}/${YEAR}</span></div>
+        <div class="ttl"><h2>${EXAM_TITLE}</h2><h3>${esc(S.full)}</h3><div class="sy">[${bn(YEAR)} সালের এনসিটিবি প্রশ্নকাঠামো অনুযায়ী]</div></div>
+        <div class="info">
+          <div><b>সময়— ${bn(mcqMin)} মিনিট</b><br><b>পূর্ণমান— ${bn(ex.qs.length)}</b></div>
+          <div class="r">
+            <div><b>বিষয় কোড:</b> <span class="bx">${[...bn(S.sc)].map(d=>`<i>${d}</i>`).join("")}</span></div>
+            <div><b>সেট:</b> <span class="bx" style="padding:0 8px">${setName}</span></div>
+          </div>
+        </div>
+        <div class="ins"><b>[বিশেষ দ্রষ্টব্য:</b> সরবরাহকৃত বহুনির্বাচনি অভীক্ষার উত্তরপত্রে প্রশ্নের ক্রমিক নম্বরের বিপরীতে প্রদত্ত বর্ণসংবলিত বৃত্তসমূহ (${L.join(", ")}) হতে সঠিক/সর্বোৎকৃষ্ট উত্তরের বৃত্তটি বল পয়েন্ট কলম দ্বারা সম্পূর্ণ ভরাট কর। প্রতিটি প্রশ্নের মান ১।<b>]</b><div style="text-align:center;font-weight:700">প্রশ্নপত্রে কোনো প্রকার দাগ/চিহ্ন দেয়া যাবে না।</div></div>
+      </div>
+      <div class="cols" id="cols"><div class="col" id="c1">${ex._l}</div><div class="col" id="c2">${ex._r}</div></div>
+      <div class="ft" id="ft">কোড: ${num} • সেট: ${setName} • OMR ফ্রি: ওয়েবসাইটে এই কোড দিয়ে উত্তর মেলাও</div>
+    </div></div></div>
+    ${writtenHtml(num,setName)}`;
+
+  pr.onclick=()=>{fit();print();};
+  dp.onclick=()=>dlPDF(dp);
+  dw.onclick=dlDoc;
+  vk.onclick=()=>{viewMode="key";paper();};
+  om.onclick=()=>{t0=Date.now();omr();};
+  hm.onclick=()=>home();
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{fit();zoom();});
+  fit();zoom();scrollTo(0,0);
+}
+
+function fit(){
+  const sh=$$("sheet"),cols=$$("cols"),c1=$$("c1"),c2=$$("c2");
+  if(!sh)return;
+  for(let f=13;f>=4;f-=.25){
+    sh.style.fontSize=f+"px";
+    cols.style.height=(sh.clientHeight-sh.querySelector(".ph").offsetHeight-$$("ft").offsetHeight-6)+"px";
+    if(c1.scrollHeight<=c1.clientHeight+1&&c2.scrollHeight<=c2.clientHeight+1){sh.dataset.fs=f;return f;}
+  }
+  sh.dataset.fs=4;return 4;
+}
+function zoom(){
+  const o=$$("swo"),w=$$("sw");if(!o)return;
+  const W=198/25.4*96,H=285/25.4*96,s=Math.min(1,(o.parentElement.clientWidth-4)/W);
+  w.style.transform=`scale(${s})`;o.style.width=W*s+"px";o.style.height=H*s+"px";
+}
+addEventListener("resize",zoom);
+
+const lib=src=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>no(new Error("লাইব্রেরি লোড হয়নি"));document.head.appendChild(s);});
+
+async function dlPDF(btn){
+  const old=btn.textContent;btn.disabled=true;btn.textContent="PDF বানানো হচ্ছে…";
+  try{
+    await lib(H2C);await lib(JSPDF);if(document.fonts)await document.fonts.ready;fit();
+    const box=document.createElement("div");
+    box.style.cssText="position:fixed;left:-10000px;top:0;width:198mm;background:#fff";
+    const c=$$("sheet").cloneNode(true);c.removeAttribute("id");c.style.border="0";box.appendChild(c);document.body.appendChild(box);
+    const cv=await html2canvas(c,{scale:3,backgroundColor:"#ffffff"});box.remove();
+    const pdf=new window.jspdf.jsPDF("p","mm","a4");
+    pdf.addImage(cv.toDataURL("image/jpeg",.95),"JPEG",6,6,198,285);
+    pdf.save(sk+"-"+ex.code+".pdf");
+  }catch(e){alert("PDF হয়নি: "+e.message+"\nপ্রিন্ট বাটনে 'Save as PDF' বেছে নিলেও PDF পাবে।");}
+  btn.disabled=false;btn.textContent=old;
+}
+
+function dlDoc(){
+  const fs=parseFloat($$("sheet").dataset.fs)||8,pt=Math.max(4,fs*.75*.9).toFixed(1);
+  const num=mt().num,setName=mt().setName,L=labelsFor();
+  const mcqMin=Math.max(15,Math.round(ex.qs.length*(sk==="mt8"?1.25:1)));
+  const wDoc=(ex.ws&&ex.ws.length)?`<br clear="all" style="page-break-before:always"/>
+    <div style="text-align:right"><b>${num}/${YEAR}</b></div>
+    <div style="text-align:center"><b style="font-size:12pt">${EXAM_TITLE}</b><br><b>${esc(S.full)} — লিখিত অংশ</b><br><span style="font-size:8.5pt">[সময়— ${esc(S.wdur)} · পূর্ণমান— ${bn(S.marks-S.defN)} · সেট: ${setName}]</span></div><hr/>
+    ${ex.ws.map(sec=>`<p style="margin:8pt 0 3pt"><b>${esc(sec.title)} (${esc(sec.marksLabel)})</b></p>${sec.items.map(it=>`<p style="margin:3pt 0"><b>${esc(it.label)}</b> ${esc(it.prompt).replace(/\n/g,"<br/>")} ${it.subParts&&it.subParts.length?"":`<b>(${nf(it.marks)})</b>`}</p>${it.alternativePrompt?`<p style="margin-left:14pt"><i>${S.opt==="en"?"Or,":"অথবা,"}</i> ${esc(it.alternativePrompt)}</p>`:""}${it.subParts?`<p style="margin-left:14pt">${it.subParts.map(sp=>`<b>${esc(sp.label)}</b> ${esc(sp.text)} (${nf(sp.marks)})`).join("<br/>")}</p>`:""}`).join("")}`).join("")}`:"";
+  const css=`@page Section1{size:210mm 297mm;margin:6mm;mso-page-orientation:portrait}div.Section1{page:Section1}body{font-family:"Nirmala UI",Vrinda,"Hind Siliguri",sans-serif;font-size:${pt}pt}p,div{margin:0;padding:0}.q{margin-bottom:2pt}.st{background:#eeeeee;font-size:${(pt*.92).toFixed(1)}pt}table{border-collapse:collapse;width:100%}td{vertical-align:top;width:50%}.o span{margin-right:7pt}`;
+  const h=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${sk}-${ex.code}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--><style>${css}</style></head><body><div class="Section1">
+    <div style="text-align:right"><b>${num}/${YEAR}</b></div>
+    <div style="text-align:center"><b style="font-size:${(pt*1.35).toFixed(1)}pt">${EXAM_TITLE}</b><br><b style="font-size:${(pt*1.15).toFixed(1)}pt">${esc(S.full)}</b><br>[${bn(YEAR)} সালের এনসিটিবি প্রশ্নকাঠামো অনুযায়ী]</div>
+    <table><tr><td style="width:50%"><b>সময়— ${bn(mcqMin)} মিনিট</b><br><b>পূর্ণমান— ${bn(ex.qs.length)}</b></td><td style="width:50%;text-align:right"><b>বিষয় কোড:</b> <b>${bn(S.sc)}</b><br><b>সেট:</b> <b>${setName}</b></td></tr></table>
+    <div style="border-top:1px solid #000;border-bottom:1px solid #000;font-size:${(pt*.82).toFixed(1)}pt;text-align:justify"><b>[বিশেষ দ্রষ্টব্য:</b> সরবরাহকৃত বহুনির্বাচনি অভীক্ষার উত্তরপত্রে প্রশ্নের ক্রমিক নম্বরের বিপরীতে প্রদত্ত বর্ণসংবলিত বৃত্তসমূহ (${L.join(", ")}) হতে সঠিক/সর্বোৎকৃষ্ট উত্তরের বৃত্তটি বল পয়েন্ট কলম দ্বারা সম্পূর্ণ ভরাট কর। প্রতিটি প্রশ্নের মান ১।<b>]</b><br><b>প্রশ্নপত্রে কোনো প্রকার দাগ/চিহ্ন দেয়া যাবে না।</b></div>
+    <table><tr><td style="border-right:1px solid #999;padding-right:4pt">${ex._l}</td><td style="padding-left:4pt">${ex._r}</td></tr></table>
+    <div style="text-align:center;font-size:${(pt*.8).toFixed(1)}pt;border-top:1px solid #999">কোড: ${num} • সেট: ${setName} • OMR ফ্রি: ওয়েবসাইটে এই কোড দিয়ে উত্তর মেলাও</div>
+    ${wDoc}</div></body></html>`;
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff",h],{type:"application/msword"}));a.download=sk+"-"+ex.code+".doc";document.body.appendChild(a);a.click();a.remove();
+}
+
+function freeStart(m){
+  app.innerHTML=hd("✅ OMR (ফ্রি) — ৮ম শ্রেণি","প্রশ্নপত্রের কোড দিয়ে উত্তর মেলাও")+`<div class="card">${m?`<div class="msg">${esc(m)}</div>`:""}
+  <p>প্রশ্নপত্রে লেখা এক্সাম কোড দাও (যেমন <b>530594</b> বা নির্ধারিত কোড <b>801001</b>)। কোড না মিললে OMR খুলবে না।</p>
+  <div style="display:flex;gap:8px;max-width:420px;margin:auto"><input id="fc" placeholder="এক্সাম কোড" autocapitalize="none"><button id="fg">চালু করো</button></div>
+  <p style="text-align:center;font-size:12.5px;color:#556;margin-top:10px">নির্ধারিত কোড: বাংলা 801001–05 · ইংরেজি 807001–05 · গণিত 809001–05 · বিজ্ঞান 827001–05 · বাওবি 850001–05</p>
+  <p style="text-align:center;margin-top:16px"><a href="../?s=${S.back}">← ফিরে যান</a> • <a href="?s=${sk}">🔒 রিয়েল এক্সাম (পেইড)</a></p></div>`;
+  fg.onclick=async()=>{
+    const c=normCode(fc.value);if(!c)return;fg.disabled=true;
+    const pm=PRESET_MAP[c];
+    if(pm){
+      try{
+        sk=pm.sk;S=SUBJ[sk];
+        const D=await load(pm.id);
+        ex={code:c,n:D.Q.length,qs:D.Q.map(r=>({c:pm.idx,t:r[0],o:r[2],a:r[3],p:r[1]>=0?D.P[r[1]]:"",e:r[4]||""})),local:true};
+        ans=Array(ex.n).fill(null);t0=Date.now();omr();return;
+      }catch(e){fg.disabled=false;return freeStart("সমস্যা: "+e.message);}
+    }
+    try{
+      const d=await api({action:"omrinfo",code:c});
+      if(!d.ok)throw new Error(d.error);
+      const pre=d.subject||c.split("-")[0];
+      if(foreign(d.subject,c))throw new Error("এই কোডটি ৮ম শ্রেণির নয় — ওই শ্রেণির নিজস্ব OMR পেজে দাও।");
+      if(SUBJ[pre]){sk=pre;S=SUBJ[sk];}
+      ex={code:c,n:d.n,qs:null,local:false};
+      ans=Array(d.n).fill(null);t0=Date.now();omr();
+    }catch(e){fg.disabled=false;freeStart("সমস্যা: "+e.message);}
+  };
+}
+
+function omr(){
+  const L=labelsFor(),n=NQ();
+  const rows=Array.from({length:n},(_,i)=>`<div class="row"><span class="n">${nf(i+1)}</span>${L.map((l,k)=>`<button class="b" data-i="${i}" data-k="${k}" aria-pressed="${ans[i]===k}">${l}</button>`).join("")}</div>`).join("");
+  app.innerHTML=hd("অনলাইন OMR শিট — "+S.t,"কোড: "+ex.code+" • সেট: "+mt().setName)+`<div class="card">
+    <label>নাম (বাধ্যতামূলক)</label><input id="nm" maxlength="60" value="${esc(localStorage.getItem("hscName")||"")}">
+    <label style="display:block;margin-top:8px">রোল (ঐচ্ছিক)</label><input id="rl" maxlength="12" inputmode="numeric">
+    <p id="cnt" style="font-weight:600"></p>
+    <div class="omr">${rows}</div>
+    <div class="act"><button id="sb">জমা দাও ও ফলাফল দেখো</button><button class="g btn" id="bk">← ${ex.qs&&!ex.local?"প্রশ্নপত্র":"কোড বদলাও"}</button></div></div>`;
+  const upd=()=>cnt.textContent="উত্তর দেওয়া হয়েছে: "+bn(ans.filter(a=>a!==null).length)+"/"+bn(n);upd();
+  app.querySelectorAll(".b").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,k=+b.dataset.k;ans[i]=ans[i]===k?null:k;
+    app.querySelectorAll(`[data-i="${i}"]`).forEach(x=>x.setAttribute("aria-pressed",ans[i]===+x.dataset.k));upd();
+  });
+  bk.onclick=()=>ex.qs&&auth?paper():freeStart();
+  sb.onclick=async()=>{
+    const nme=nm.value.trim();if(!nme){alert("নাম লিখতে হবে।");return;}
+    const bl=ans.filter(a=>a===null).length;
+    if(bl&&!confirm(bn(bl)+"টি প্রশ্নের উত্তর দাওনি। তবুও জমা দেবে?"))return;
+    sb.disabled=true;sb.textContent="জমা হচ্ছে…";
+    try{localStorage.setItem("hscName",nme);}catch(e){}
+    if(ex.local&&ex.qs){
+      let r=0,w=0,b=0;
+      const corr=ex.qs.map((q,i)=>{if(ans[i]===null)b++;else if(ans[i]===q.a)r++;else w++;return"ABCD"[q.a];}).join("");
+      result({n:ex.qs.length,right:r,wrong:w,blank:b,correct:corr,c:ex.qs.map(q=>q.c),local:true},nme);
+      return;
+    }
+    try{
+      const d=await api(null,{action:"omrsubmit",code:ex.code,name:nme,roll:rl.value.replace(/\D/g,""),seconds:Math.round((Date.now()-t0)/1000),answers:ans.map(a=>a===null?"-":"ABCD"[a]).join("")});
+      if(!d.ok)throw new Error(d.error);
+      result(d,nme);
+    }catch(e){
+      sb.disabled=false;sb.textContent="জমা দাও ও ফলাফল দেখো";
+      alert("জমা হয়নি: "+(e.message||"নেট দেখো")+"\nউত্তরগুলো এখানেই আছে, আবার চেষ্টা করো।");
+    }
+  };
+}
+
+function result(d,name){
+  const L=labelsFor(),n=d.n,corr=d.correct.split("").map(c=>"ABCD".indexOf(c)),ch={},secs=Math.round((Date.now()-t0)/1000);
+  d.c.forEach((c,i)=>{const o=ch[c]=ch[c]||{n:0,r:0};o.n++;if(ans[i]===corr[i])o.r++;});
+  const rev=corr.map((q,i)=>{
+    const a=ans[i],ok=a===q;
+    return`<div class="row ${a===null?"":ok?"r":"x"}"><span class="n">${nf(i+1)}</span>${L.map((l,k)=>`<span class="b ${k===q?(a===k?"ok":"ring"):a===k?"no":""}" style="display:inline-grid;place-items:center">${l}</span>`).join("")}<small>${a===null?"ফাঁকা":ok?"ঠিক":"ভুল — সঠিক: "+L[q]}</small></div>`;
+  }).join("");
+  const fb=corr.map((q,i)=>{
+    if(ans[i]===q)return"";
+    const x=ex.qs&&ex.qs[i];
+    return x?`<div class="fb"><b>${nf(i+1)}।</b> ${esc(x.t)}<br>সঠিক উত্তর: <b>${L[q]}) ${esc(x.o[q])}</b>${ans[i]===null?"":" • তোমার উত্তর: "+L[ans[i]]+") "+esc(x.o[ans[i]])}${x.e?`<br><small>💡 ${esc(x.e)}</small>`:""}</div>`
+      :`<div class="fb"><b>${nf(i+1)} নং প্রশ্ন</b> — সঠিক উত্তর: <b>${L[q]}</b>${ans[i]===null?" (ফাঁকা)":" • তোমার উত্তর: "+L[ans[i]]}</div>`;
+  }).join("");
+  const tb=Object.keys(ch).map(c=>({n:S.names[c]||"সেট "+bn(+c+1),...ch[c]})).sort((a,b)=>a.r/a.n-b.r/b.n).map(x=>`<tr><td>${esc(x.n)}</td><td>${bn(x.r)}/${bn(x.n)}</td><td>${x.r/x.n<.6?"⚠️ আবার পড়ো":"✔ ঠিক আছে"}</td></tr>`).join("");
+  app.innerHTML=hd("ফলাফল — "+S.t,esc(name)+" • "+ex.code)+`<div class="card">
+    <div class="big">${bn(d.right)}<small>/${bn(n)}</small></div>
+    <p>✅ সঠিক ${bn(d.right)} • ❌ ভুল ${bn(d.wrong)} • ⬜ ফাঁকা ${bn(d.blank)} • ⏱ ${bn(Math.round(secs/6)/10)} মিনিট</p>
+    <p class="msg">${d.local?"✔ উত্তর যাচাই সম্পন্ন হয়েছে (নির্ধারিত সেট)।":"✔ ফলাফল জমা হয়েছে।"}</p>
+    <h3>সেটভিত্তিক ফিডব্যাক</h3><table><tr><th>সেট</th><th>সঠিক</th><th></th></tr>${tb}</table>
+    <h3>OMR রিভিউ</h3><div class="omr">${rev}</div>
+    <h3>ভুল/ফাঁকা প্রশ্নের সঠিক উত্তর</h3>${fb||"<p>সবগুলোই ঠিক! 🎉</p>"}
+    <div class="act">${auth?`<button onclick="home()">নতুন পরীক্ষা</button>`:""}<button class="g btn" onclick="freeStart()">আরেকটি কোড</button><a class="g btn" href="../?s=${S.back}">← প্র্যাকটিস পেজ</a></div></div>`;
+  scrollTo(0,0);
+}
+
+const c0=qs.get("code");
+if(qs.get("omr"))freeStart();
+else if(!auth)gate();
+else api({action:"rxcheck"}).then(d=>{if(!d.ok)throw new Error(d.error);c0?start(c0):home();}).catch(e=>{try{localStorage.removeItem("rx:auth");}catch(x){}auth=null;gate(e.message);});
+</script>
+</body>
+</html>

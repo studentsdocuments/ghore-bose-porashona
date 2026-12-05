@@ -163,7 +163,7 @@ body{margin:0;padding:0 0 70px;font-family:'Hind Siliguri',sans-serif;background
         <a href="#" onclick="openClass5();return false;" class="exam-btn">৫ম শ্রেণি <span class="live-blink">LIVE</span></a>
         <a href="#" onclick="openClass6();return false;" class="exam-btn">৬ষ্ঠ শ্রেণি <span class="live-static">OFF</span></a>
         <a href="#" onclick="openClass7();return false;" class="exam-btn">৭ম শ্রেণি <span class="live-static">OFF</span></a>
-        <a href="#" onclick="openClass8();return false;" class="exam-btn">৮ম শ্রেণি <span class="live-static">OFF</span></a>
+        <a href="#" onclick="openClass8();return false;" class="exam-btn">৮ম শ্রেণি <span class="live-blink">LIVE</span></a>
         <a href="#" onclick="openExam910();return false;" class="exam-btn">৯ম-১০ম শ্রেণি <span class="live-blink">LIVE</span></a>
         <a href="#" onclick="openHsc();return false;" class="exam-btn">১১শ-১২শ শ্রেণি <span class="live-blink">LIVE</span></a>
         <a href="tense-game/index.html" class="exam-btn"><span style="color:transparent;text-shadow:0 0 0 #000">🥇 🎮</span> Tense-এর খেলা</a>
@@ -337,13 +337,14 @@ function openClass7(){
 }
 function openClass8(){
   showSheet('৮ম শ্রেণি — চলমান পরীক্ষা', [
+    sbtn('🏆 জুনিয়র বৃত্তি পরীক্ষার পূর্ব প্রস্তুতি ২০২৬ (৪০০ নম্বর)', 'class8/?s=britti', '#d97706', false),
     sbtn('📖 বাংলা (Bangla)', 'class8/?s=bangla', '#dc2626', false),
     sbtn('🔤 English (ইংরেজি)', 'class8/?s=english', '#2563eb', false),
     sbtn('➗ গণিত (Mathematics)', 'class8/?s=math', '#7c3aed', false),
     sbtn('🔬 বিজ্ঞান', 'class8/?s=science', '#0ea5e9', false),
     sbtn('🌏 বাংলাদেশ ও বিশ্বপরিচয়', 'class8/?s=bgs', '#f59e0b', false),
-    sbtn('🕌 ইসলাম শিক্ষা', 'class8/?s=islam', '#16a34a', false),
-    sbtn('💻 তথ্য ও যোগাযোগ প্রযুক্তি', 'class8/?s=ict', '#0891b2', false)]);
+    sbtn('🕌 ইসলাম শিক্ষা', ''),
+    sbtn('💻 তথ্য ও যোগাযোগ প্রযুক্তি', '')]);
 }
 const FREE910 = "https://drive.google.com/drive/folders/1IdPV-9u09wgLkAYjXznpRACxSgaHRbSf";
 function abtn(t, js, bg){ return `<a class="sbtn" href="#" onclick="${js};return false;" style="background:${bg}">${t}</a>`; }
